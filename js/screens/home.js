@@ -199,7 +199,11 @@
   };
   function shortcuts() {
     const list = SHORTCUTS[S.persona].filter(s => !s[3] || feature(s[3]));
-    return `<nav class="shortcuts" aria-label="Shortcuts">${list.map(([l, ic, go]) => `<button class="shortcut" ${go ? `data-go="${go}"` : 'data-act="ext" data-arg="the Bible App"'}>${icon(ic)}<span>${esc(l)}</span></button>`).join('')}</nav>`;
+    const live = liveState().status === 'live';
+    return `<nav class="shortcuts" aria-label="Shortcuts">${list.map(([l, ic, go]) => {
+      const isLive = live && go === '/watch';
+      return `<button class="shortcut ${isLive ? 'shortcut-live' : ''}" ${go ? `data-go="${isLive ? '/live' : go}"` : 'data-act="ext" data-arg="the Bible App"'}${isLive ? ' aria-label="Watch live now"' : ''}>${icon(ic)}<span>${isLive ? '<i class="live-dot"></i>Live' : esc(l)}</span></button>`;
+    }).join('')}</nav>`;
   }
 
   /* ---------- Home cards ---------- */

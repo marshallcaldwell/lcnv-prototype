@@ -209,7 +209,14 @@ function goTab(t) { navDepth = 0; location.hash = '#/' + t; }
 let tickers = [];
 // Register a function run every second while this screen is shown (e.g. countdowns).
 function onTick(fn) { tickers.push(fn); }
-setInterval(() => { tickers.forEach(f => { try { f(); } catch (e) { console.error(e); } }); updateClock(); }, 1000);
+// When a service starts or ends, re-render so the Watch tab and shortcut switch to and from "Live".
+let lastLive = null;
+setInterval(() => {
+  tickers.forEach(f => { try { f(); } catch (e) { console.error(e); } }); updateClock();
+  const live = liveState().status === 'live';
+  if (lastLive !== null && live !== lastLive && !document.querySelector('.sheet-bg')) render();
+  lastLive = live;
+}, 1000);
 function updateClock() { const c = document.getElementById('clock'); if (c) c.textContent = fmtTime(now()).replace(/ [AP]M/, ''); }
 
 let lastRenderedPath = null;
@@ -255,7 +262,11 @@ function tabBar(active) {
   if (feature('giving')) tabs.push(['give', 'Give', 'give']);
   tabs.push(['more', 'More', 'more']);
   if (isStaff()) tabs.push(['staff', 'Staff', 'staff']);
-  return `<nav class="tabs" aria-label="Main">${tabs.map(([id, label, ic]) => `<button class="tab ${active === id ? 'on' : ''}" data-tab="${id}" aria-current="${active === id ? 'page' : 'false'}">${icon(ic)}<span>${label}</span></button>`).join('')}</nav>`;
+  const live = liveState().status === 'live';
+  return `<nav class="tabs" aria-label="Main">${tabs.map(([id, label, ic]) => {
+    const isLive = live && id === 'watch';
+    return `<button class="tab ${active === id ? 'on' : ''} ${isLive ? 'tab-live' : ''}" ${isLive ? 'data-go="/live"' : `data-tab="${id}"`} aria-current="${active === id ? 'page' : 'false'}"${isLive ? ' aria-label="Watch: service is live now"' : ''}>${isLive ? '<span class="tab-live-pill">' + icon(ic) + '</span>' : icon(ic)}<span>${isLive ? 'Live' : label}</span></button>`;
+  }).join('')}</nav>`;
 }
 
 /* ---------- Actions (event delegation) ---------- */

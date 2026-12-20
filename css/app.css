@@ -300,3 +300,12 @@ html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%;
 .trk-box label span { font-weight: 400; color: #a5a5a5; }
 .trk-box input { width: 100%; font: inherit; font-size: 16px; padding: 10px 12px; border: 1px solid #444; border-radius: 4px; background: #222; color: #fff; margin-bottom: 14px; }
 .trk-no { display: block; margin: 12px auto 0; background: none; border: 0; color: #b5b5b5; text-decoration: underline; font: inherit; font-size: 14px; cursor: pointer; }
+/* While a service is live, the Watch tab and Home's Watch shortcut become a highlighted "Live". */
+.tab.tab-live { color: var(--text); font-weight: 800; }
+.tab-live-pill { display: grid; place-items: center; width: 44px; height: 26px; border-radius: 13px; background: var(--lime); color: #000; position: relative; }
+.tab-live-pill .ic { width: 18px; height: 18px; }
+.tab-live-pill::after { content: ""; position: absolute; inset: -3px; border-radius: 16px; border: 2px solid var(--lime); animation: live-ring 1.6s ease-out infinite; }
+@keyframes live-ring { 0% { opacity: .9; transform: scale(.9); } 100% { opacity: 0; transform: scale(1.25); } }
+.shortcut.shortcut-live { background: var(--lime); color: #000; }
+.shortcut.shortcut-live .ic { color: #000; }
+.live-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #000; margin-right: 5px; vertical-align: 1px; animation: pulse 1.2s infinite; }
