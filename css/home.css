@@ -70,7 +70,7 @@
 .h-block { margin-bottom: 14px; }
 .h-mini { position: relative; width: 9.5em; aspect-ratio: 4/3; border-radius: 4px; overflow: hidden; color: #fff; display: flex; align-items: flex-end; }
 .h-mini .art { position: absolute; inset: 0; }
-.h-mini span { position: relative; padding: 8px; font: 800 .72em/1.15 Montserrat, sans-serif; text-transform: uppercase; background: linear-gradient(180deg, transparent, rgba(0,0,0,.7)); width: 100%; }
+.h-mini span { position: relative; padding: 18px 8px 8px; font: 800 .72em/1.15 Montserrat, sans-serif; text-transform: uppercase; background: linear-gradient(180deg, transparent, rgba(0,0,0,.8) 60%); width: 100%; }
 .h-live { margin-bottom: 14px; }
 .h-live .photo { margin-bottom: 0; }
 .h-live-ph .ov .badge, .h-live .ov .badge { align-self: flex-start; margin-bottom: auto; }
@@ -255,3 +255,8 @@
 .h-advent > .h-candles, .h-advent > .h-hero-tx { position: relative; }
 .h-advent > .h-hero-tx { text-shadow: 0 1px 8px rgba(0,0,0,.6); }
 .h-hasvid .h-hero-tx { text-shadow: 0 1px 10px rgba(0,0,0,.55); }
+
+/* Announcement photos (cards on Home and the full-screen slides) */
+.h-ann-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.h-ann .h-ann-ov { background: linear-gradient(180deg, rgba(0,0,0,0) 30%, rgba(0,0,0,.55) 55%, rgba(0,0,0,.9)); }
+.h-ann-ov .h-ann-t, .h-ann-ov p { text-shadow: 0 1px 8px rgba(0,0,0,.5); }

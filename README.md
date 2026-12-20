@@ -44,6 +44,7 @@ No build step, no libraries. Plain scripts loaded in order by `index.html`.
 | `js/core.js` | State, simulated clock, router, actions, shared UI helpers, demo panel |
 | `css/app.css` | Design system: theme tokens, type, cards, buttons, lists, sheets, demo panel |
 | `media/hero-*.mp4`, `media/hero-*.jpg` | Home header loops (worship, arrive, kids, people), about 1 MB each, cut from the header film on lifechurchnv.com, with still frames |
+| `media/ann-*.jpg` | Announcement photos, the church's own from lifechurchnv.com (Christmas, Give and home pages), about 30–130 KB each |
 | `js/screens/home.js` | Home, inbox, Watch, join live, sermon notes, announcements, Hub, Sunday prayer, clip sharing |
 | `js/screens/kids.js` | Kids check-in and pickup pass, take-home recap, verse challenge, pre-register, Surge hub and guest page |
 | `js/screens/connect.js` | Connect, ministries, groups, Women's Bible Study, group guide, prayer wall, events, next steps, serve |

@@ -269,12 +269,13 @@ const EVENTS = [
   { id: 'e2', name: 'Baptisms Sunday', when: 'Sun, Feb 7 · both services', campus: null, tags: ['adult', 'family', 'youth'], action: 'Sign up' },
 ];
 
+// Photos are the church's own, from lifechurchnv.com (Christmas page, Give page and home page), saved in media/.
 const ANNOUNCEMENTS = [
-  { id: 'a1', title: 'Christmas at LifeChurch', body: 'Christmas music, a truth-filled message, and candlelight. Invite someone to sit with you.', action: 'Invite a friend', go: '/invite', art: 'christmas', christmasTimes: true },
-  { id: 'a2', title: 'Cocoa, Cookies & Christmas Lights', body: 'Today after the 10:45 service. Bring the kids, bring a friend.', action: 'I\u2019m in', art: 'lights' },
-  { id: 'a3', title: 'Christmas Offering', body: '100% of this year\u2019s Christmas Offering goes to local partners in Reno and Sparks.', action: 'Give', go: '/give', art: 'give' },
-  { id: 'a4', title: 'Women\u2019s Bible Study', body: 'Ruth: Faithful in the Ordinary starts in January. Sign up today.', action: 'Open study', go: '/connect/womens', art: 'study', campusText: true },
-  { id: 'a5', title: 'Holidays can be hard', body: 'GriefShare (Reno) and DivorceCare (Sparks) start Monday, Jan 11.', action: 'Learn more', art: 'start' },
+  { id: 'a1', img: 'media/ann-christmas.jpg', imgPos: '50% 30%', title: 'Christmas at LifeChurch', body: 'Christmas music, a truth-filled message, and candlelight. Invite someone to sit with you.', action: 'Invite a friend', go: '/invite', art: 'christmas', christmasTimes: true },
+  { id: 'a2', img: 'media/ann-lights.jpg', imgPos: '50% 40%', title: 'Cocoa, Cookies & Christmas Lights', body: 'Today after the 10:45 service. Bring the kids, bring a friend.', action: 'I\u2019m in', art: 'lights' },
+  { id: 'a3', img: 'media/ann-offering.jpg', imgPos: '50% 30%', title: 'Christmas Offering', body: '100% of this year\u2019s Christmas Offering goes to local partners in Reno and Sparks.', action: 'Give', go: '/give', art: 'give' },
+  { id: 'a4', img: 'media/ann-women.jpg', imgPos: '62% 40%', title: 'Women\u2019s Bible Study', body: 'Ruth: Faithful in the Ordinary starts in January. Sign up today.', action: 'Open study', go: '/connect/womens', art: 'study', campusText: true },
+  { id: 'a5', img: 'media/ann-care.jpg', imgPos: '50% 35%', title: 'Holidays can be hard', body: 'GriefShare (Reno) and DivorceCare (Sparks) start Monday, Jan 11.', action: 'Learn more', art: 'start' },
 ];
 
 // Real recent messages from youtube.com/@LifeChurchNV (titles, speakers, video IDs). The two current-series

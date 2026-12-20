@@ -287,7 +287,7 @@
     announcements() {
       const list = annList();
       return `<section class="h-block"><div class="sec-h"><h2 class="h2">Announcements</h2>${more('All', { go: '/announcements' })}</div>
-        <div class="hscroll">${list.map(a => `<button class="h-mini" data-go="/announcements"><div class="art art-${a.art}"></div><span>${esc(a.title)}</span></button>`).join('')}</div></section>`;
+        <div class="hscroll">${list.map(a => `<button class="h-mini" data-go="/announcements"><div class="art art-${a.art}"></div>${annImg(a)}<span>${esc(a.title)}</span></button>`).join('')}</div></section>`;
     },
     connect() {
       const sp = ev('e8'), bap = ev('e2'), fam = ev('e5');
@@ -832,13 +832,15 @@
     if (a.campusText) return `${a.body} ${c.name} meets ${c.wbs.times} in ${c.wbs.room}, starting ${c.wbs.starts}.`;
     return a.body;
   }
+  // The announcement's photo over its colour art, which shows if the photo can't load.
+  const annImg = a => a.img ? `<img class="h-ann-img" src="${attr(a.img)}" alt="" loading="lazy" style="object-position:${attr(a.imgPos || 'center')}" onerror="this.remove()">` : '';
   const annKicker = () => `${campus().name} · ${{ sunday: 'this Sunday', christmaseve: 'Christmas Eve' }[S.when] || 'Christmas week'}`;
   route('/announcements', screen(() => {
     const list = annList();
     return {
       title: 'Announcements', tab: 'home',
       html: `<div class="sec"><p class="small muted">The same slides as the big screen, so there\u2019s no need to take a photo.</p>
-        <div class="hscroll h-anns" id="hAnns">${list.map(a => `<article class="h-ann"><div class="art art-${a.art}"></div><div class="h-ann-ov"><div class="kicker">${esc(annKicker())}</div><h2 class="h-ann-t">${esc(a.title)}</h2><p>${esc(annBody(a))}</p>
+        <div class="hscroll h-anns" id="hAnns">${list.map(a => `<article class="h-ann"><div class="art art-${a.art}"></div>${annImg(a)}<div class="h-ann-ov"><div class="kicker">${esc(annKicker())}</div><h2 class="h-ann-t">${esc(a.title)}</h2><p>${esc(annBody(a))}</p>
           <button class="h-ann-act" ${a.go ? `data-go="${attr(a.go)}"` : `data-act="home.annAct" data-arg="${attr(a.id)}"`}>${esc(a.action)} <span aria-hidden="true">→</span></button></div></article>`).join('')}</div>
         <div class="h-pager" id="hPager">${list.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div></div>`,
       after: el => {
