@@ -48,6 +48,7 @@
         ${section(`About ${first(p)}`, `<p>${esc(p.about)}</p>`)}
         ${section(`Ask ${first(p)} about`, `<div class="chips t-asks">${asks}</div>`)}
         ${msgs.length ? section(`Messages from ${first(p)}`, `<div class="t-msgs">${msgs.map(m => `<button class="t-msg" data-go="/watch/message/${attr(m.id)}"><span class="t-thumb"><img src="${attr(yt(m.id))}" alt="" loading="lazy" onerror="this.remove()"><span class="t-play">${icon('play')}</span>${m.len ? `<span class="t-len">${esc(m.len)}</span>` : ''}</span><span class="t-mt"><b>${esc(m.title)}</b><span>${esc(m.series)}</span></span></button>`).join('')}</div>`) : ''}
+        ${(() => { const v = THANKSGIVING18.find(x => x.name === p.name); return v ? section(`${first(p)}\u2019s video`, `<a class="t-vid" href="${attr(IG(v.ig))}" target="_blank" rel="noopener"><span class="t-vid-ph"><img src="${attr(photo(p, true))}" alt="" loading="lazy" onerror="this.remove()"><span class="t-play">${icon('play')}</span></span><span class="t-mt"><b>Thanksgiving 18 · Day ${v.day}</b><span>What ${esc(first(p))} is thankful for, and a prayer prompt. Opens on Instagram.</span></span></a>`) : ''; })()}
         ${section('Off the clock', `<div class="t-alt"><img src="${attr(photo(p, true))}" alt="${attr(p.name)}" loading="lazy" onerror="this.parentNode.remove()"></div>`)}
         <div class="sec">${more('All staff', { go: '/team' })}</div>`,
     };

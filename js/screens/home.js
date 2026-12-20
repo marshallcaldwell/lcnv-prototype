@@ -298,6 +298,13 @@
         body: steps[0].why,
         inner: `<div class="list h-list">${steps.map(x => row({ icon: ic[x.id] || 'star', title: x.title, sub: x.signed ? 'You\u2019re signed up' : x.care && NEXT_ME().kids ? careLine(x.care) : (x.when || x.why), go: '/connect/nextsteps' })).join('')}</div>${more('See all your next steps', { go: '/connect/nextsteps' })}` });
     },
+    devo() {
+      if (!window.devoToday) return '';
+      const d = devoToday(), done = (S.devosRead || []).includes(d.id);
+      return card({ kicker: 'Today\u2019s devotional', ic: 'book', title: d.title,
+        inner: `<button class="h-devo" data-go="/devotional"><div class="dv-card"><img src="media/hero-worship.jpg" alt="" onerror="this.remove()"><div class="dv-ov"><div class="dv-k">LifeChurch</div><p class="dv-q">${esc(d.text.length > 140 ? d.text.slice(0, 137).replace(/\s\S*$/, '') + '\u2026' : d.text)}</p>${d.ref ? `<div class="dv-ref">${esc(d.ref)}</div>` : ''}</div></div></button>
+          ${actions(done ? `<span class="h-pill">${icon('check')} Read today</span>` : more('Read it', { go: '/devotional' }), more('Listen in the car', { go: '/car' }))}` });
+    },
     drive() {
       if (!persona().kids) return '';
       return card({ kicker: 'For the drive', ic: 'music', title: 'Questions for the car', body: `${esc(KIDS.map(k => k.first).join(" and "))}\u2019s questions about \u201c${esc(KIDS_LESSON.story)}\u201d, read aloud with time to answer. Plays on CarPlay or Android Auto.`,
@@ -480,6 +487,7 @@
     if (w === 'monday' || w === 'midweek') add('christmas', w === 'monday' ? 'songVote' : 'songResult');
     if (p === 'older') add('replay', 'notesRecap', 'prayer', 'events');
     if (p === 'youngadult') add('mygroup', 'events', 'serve');
+    if (w === 'monday' || w === 'midweek' || w === 'surge') add('devo');
     if ((w === 'monday' || w === 'midweek') && p === 'parent') add('drive');
     if (w === 'monday') add('kidsq', 'christmas', 'notesRecap', 'guide', 'streak', 'replay');
     if (w === 'midweek') add('kidsq', 'serve', 'mygroup', 'wbs', 'notesRecap');
@@ -623,6 +631,7 @@
         <button class="photo h-live-ph" data-go="/live"><div class="art art-christmas"></div><div class="ov">${liveLabel(ls)}<div class="kicker">${esc(liveTitle)}</div><div class="ptitle">${esc(t.title)}</div><div class="pbody">${esc(t.series)} · ${esc(t.part)} · ${esc(pastor())}</div></div></button>
         ${actions(cta(ls.status === 'replay' ? 'Watch the replay' : 'Join live', { go: '/live', icon: 'play' }), more(isChristmasEve() ? 'Christmas Eve notes' : 'Sermon notes', { go: '/notes' }))}</div>
         ${section('Current series', `<div class="h-series art-christmas"><div class="kicker">Series · ${SERIES.parts.length} parts · Advent 2026</div><div class="ptitle">${esc(SERIES.name)}</div></div><div class="h-msgs h-serlist">${seriesHtml()}</div>`)}
+        ${section('', `<div class="list">${row({ icon: 'book', title: 'Today\u2019s devotional', sub: window.devoToday ? devoToday().title : '', go: '/devotional' })}${row({ icon: 'users', title: 'Devotionals and Thanksgiving 18', sub: 'Short reflections and staff videos', go: '/devotionals' })}</div>`)}
         ${window.playlistShelf ? section('Playlists', playlistShelf(), { right: more('All', { go: '/playlists' }) }) : ''}
         ${section('', `<div class="list">${row({ icon: 'play', title: 'In the car', sub: 'Preview the app on CarPlay and Android Auto', go: '/car' })}</div>`)}
         ${feature('songs') ? section('', `<div class="list">${row({ icon: 'music', title: WORSHIP && WORSHIP.voteState() === 'open' ? 'Pick the carols for Christmas Eve' : 'Request a song', sub: 'Song requests, the carol vote and this week\u2019s songs', go: '/worship' })}</div>`) : ''}

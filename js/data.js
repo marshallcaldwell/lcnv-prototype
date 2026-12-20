@@ -387,6 +387,41 @@ const STAFF = [
 const staffById = id => STAFF.find(p => p.id === id);
 const staffByName = name => STAFF.find(p => p.name === name);
 
+// Devotionals: the church's own short reflections, posted on Instagram (@lifechurchnv) between Feb and Dec 2026.
+// Text is the post's caption, lightly trimmed of service times; ig is the post id (instagram.com/p/<id>), clip = it's a
+// sermon clip video. The app shows one a day and reads it aloud in the car. ask/pray come from the post itself. ref is the
+// Bible passage: quoted in the post for Matthew 9:37, Exodus 33:15, Revelation 3:20 and Deuteronomy 6; for the rest it is a
+// suggested reading added for the prototype, which the church would choose.
+const DEVOTIONALS = [
+  { id: 'DhBdEOfTR66', date: 'Dec 16', clip: true, title: 'Look closer', text: 'Wondering if Jesus understands what you\u2019re going through? Look closer.', ref: 'Hebrews 4:15' },
+  { id: 'DgtsXJQwctk', date: 'Dec 8', clip: true, title: 'The greatest gift', text: 'The greatest gift this Christmas isn\u2019t under the tree. The Son of God became the Son of Man so that we could become children of God.', ref: 'John 1:12' },
+  { id: 'DUverKEj04D', date: 'Feb 14', title: 'He came near', text: 'You are endlessly loved by a Savior who didn\u2019t stay distant, but came near.', ref: 'John 1:14' },
+  { id: 'DfBSJosDO5l', date: 'Oct 27', clip: true, title: 'He delights in you', text: 'Have you ever wondered how God really feels about you? He doesn\u2019t simply tolerate you. He delights in you! You are fully known, completely loved, and precious to Him. Be encouraged today: God\u2019s love for you is deeper than you can imagine.', ref: 'Zephaniah 3:17' },
+  { id: 'DevWBlklR87', date: 'Oct 20', clip: true, title: 'The way Jesus sees', text: 'Brokenness is real, and Jesus never dismissed it. But where others see overwhelming problems, he sees an opportunity for what God might do. \u201cThe harvest is plentiful, but the laborers are few.\u201d', ref: 'Matthew 9:37', ask: 'What if we looked at our world the way Jesus does?' },
+  { id: 'DeftHE2gFoL', date: 'Oct 14', clip: true, title: 'Rest', text: 'What if rest isn\u2019t about having fewer problems, but about letting go of the need to control everything? Come to Jesus, take on his yoke, and let him be Lord of your life.', ref: 'Matthew 11:28\u201330' },
+  { id: 'DeLSip-k91-', date: 'Oct 6', clip: true, title: 'A faith worth standing on', text: 'We\u2019re standing on the shoulders of people who prayed, believed, served, and stayed faithful before us. Now it\u2019s our turn to build a faith worth standing on.', ref: 'Hebrews 12:1', ask: 'Who helped build the foundation of faith in your life?' },
+  { id: 'Dd6cnLYATjK', date: 'Sep 30', clip: true, title: 'Every tear', text: 'Your tears never go unnoticed by God. Even in our hardest seasons, He sees our pain, walks alongside us, and holds every tear.', ref: 'Psalm 56:8' },
+  { id: 'DdDGI5KvLWU', date: 'Sep 8', clip: true, title: 'Don\u2019t forget', text: 'Don\u2019t forget what He\u2019s done. The freedom. The joy. The grace. The mercy. The forgiveness. Don\u2019t forget.', ref: 'Psalm 103:2' },
+  { id: 'Dc83H_9v-hy', date: 'Sep 6', title: 'Come expectant', text: 'No matter how you\u2019re coming into this week, know this: the Lord wants to meet you right where you are and speak to you personally. Come expectant. He has something for you.' },
+  { id: 'DchpzFRPwmN', date: 'Aug 26', clip: true, title: 'The impossible thing', text: 'What if the impossible thing on your heart is exactly where God wants to meet you?', ref: 'Luke 1:37' },
+  { id: 'DbT-2JzvkYi', date: 'Jul 27', series: 'Presence', title: 'If your presence does not go', text: 'What if the greatest thing we could pursue isn\u2019t success, comfort, or more, but the presence of God? Before Israel moved forward, Moses prayed, \u201cIf Your Presence does not go with us, do not send us up from here.\u201d', ref: 'Exodus 33:15' },
+  { id: 'Db6_cHEvaT3', date: 'Aug 11', clip: true, series: 'Presence', title: 'Looking back', text: 'God is looking at you. Are you looking back? His presence changes us from the inside out and makes room for more of Him.' },
+  { id: 'DWP7IiIFfsn', date: 'Mar 23', title: 'What are you still carrying?', text: 'What is one burden you\u2019re still carrying that Jesus has already carried for you? What thought pattern or behavior are you holding onto instead of surrendering?', pray: 'Jesus, I\u2019ve been holding onto this. I\u2019m ready to trust You with it.' },
+  { id: 'DVNDj2akvwg', date: 'Feb 25', clip: true, title: 'Open the door', text: 'When you truly encounter Jesus, your identity changes, and everything else follows. \u201cBehold, I stand at the door and knock.\u201d Open the door.', ref: 'Revelation 3:20' },
+  { id: 'DYVIb1nFcJC', date: 'May 14', parents: true, title: 'Faith at home', text: 'Deuteronomy 6 describes faith being formed in everyday life.', ref: 'Deuteronomy 6:6\u20137', ask: 'What rhythms or conversations are currently shaping the spiritual direction of your home?' },
+  { id: 'DYTOd2rS0k7', date: 'May 13', clip: true, parents: true, title: 'Shepherding hearts', text: 'Sometimes parenting feels like, \u201cCan you just listen so I don\u2019t look like a bad parent?\u201d But it\u2019s about so much more than behavior. It\u2019s about shepherding our kids\u2019 hearts toward Jesus.' },
+];
+// Which devotional is "today's" for each demo moment.
+const DEVO_TODAY = { sunday: 'DUverKEj04D', monday: 'DhBdEOfTR66', midweek: 'Dd6cnLYATjK', christmaseve: 'DgtsXJQwctk', surge: 'Db6_cHEvaT3' };
+// Thanksgiving 18 (Nov 10\u201327, 2025): 18 days of short staff videos on Instagram, each ending "What are you lifting up in prayer today?"
+const THANKSGIVING18 = [
+  [3, 'Taylor Negrete', 'DQ9lsKBEUeD'], [4, 'Emma Menesini', 'DRAKiPLEWP8'], [5, 'Rob Hans', 'DRCvrQhDYxm'], [6, 'Katie Shiba', 'DRFUS3cDdR4'],
+  [8, 'Ashton Whitley', 'DRKeePcDZlU'], [9, 'Zack Peterlin', 'DRNClk2jVRU'], [10, 'Brett Long', 'DRPnM6zkev5'], [11, 'Kathryn Berry', 'DRSMRqGDeOm'],
+  [12, 'Jericho Toilolo', 'DRUxNKeESyy'], [13, 'Michelle Fraunfelder', 'DRXWdYckbXe'], [14, 'Matt Sigrist', 'DRZ6zwuEU3T'], [15, 'Elaina Marchegger', 'DRcebh4DREI'],
+  [16, 'Tom Chism', 'DRfCvf6jYd3'], [17, 'Megan Ulrich', 'DRhn7qajWhb'], [18, 'Lauren Meyer', 'DRkM-SuiVty'],
+].map(([day, name, ig]) => ({ day, name, ig }));
+const IG = id => `https://www.instagram.com/lifechurchnv/p/${id}/`;
+
 // Song requests and the Christmas Eve carol vote. Song titles and artists are real and public; vote counts,
 // requests, notes and set lists are invented. Sets only use songs in the church's CCLI-licensed catalog.
 const SONGS = [

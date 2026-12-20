@@ -575,8 +575,10 @@
   const me = () => Object.assign({}, ME_DEFAULT[S.persona] || ME_DEFAULT.guest, (S.me || {})[S.persona]);
   const setMe = patch => set({ me: Object.assign({}, S.me, { [S.persona]: Object.assign({}, (S.me || {})[S.persona], patch) }) });
   const rsvpd = id => (S.rsvps || []).includes(id);
-  // Moms Connect is invented sample content: the church site doesn't list a moms ministry.
-  const MOMS = { reno: { when: '2nd and 4th Thursdays, 9:30\u201311:00 AM', where: 'Reno campus, Room 104', starts: 'Thu, Jan 14' }, sparks: { when: '1st and 3rd Wednesdays, 9:30\u201311:00 AM', where: 'Sparks campus, Fellowship Room', starts: 'Wed, Jan 20' } };
+  // Moms Connect, from the church's Instagram (Sep 1, 2026): for expecting and current moms, two Monday nights a month at
+  // LifeChurch Reno, 6:30\u20138:30 PM, with dinner, teaching, conversation and childcare. Sparks moms come to Reno. Next dates are sample.
+  const MOMS_R = { when: 'Two Monday nights a month, 6:30\u20138:30 PM', where: 'LifeChurch Reno', starts: 'Mon, Jan 11' };
+  const MOMS = { reno: MOMS_R, sparks: Object.assign({}, MOMS_R, { where: 'LifeChurch Reno (open to Sparks moms too)' }) };
   // Serving teams, best fit first for each person. Hospitality = Guest Services, Caf\u00e9 and the Hub.
   const TEAMS = { hosp: ['Hospitality', 'Greeters, parking, caf\u00e9 and the Hub', ['Guest Services', 'Caf\u00e9', 'Hub']], kids: ['LCKids', 'Nursery, preschool and elementary rooms', ['LCKids']], worship: ['Worship', 'Singers and musicians', ['Worship']], prod: ['Production', 'Cameras, sound, lights and the live stream', ['Production']], prayer: ['Prayer team', 'Pray with people after services', []], youth: ['LCYouth', 'Lead a small group on youth nights', ['LCYouth']] };
   const teamFit = m => m.kids ? ['kids', 'hosp', 'prayer', 'worship'] : S.persona === 'youngadult' ? ['prod', 'worship', 'youth', 'hosp'] : S.persona === 'older' ? ['hosp', 'prayer', 'kids'] : ['hosp', 'kids', 'prod', 'worship'];
@@ -608,7 +610,7 @@
         why: `For women · ${c.wbs.times} at ${c.name}.`, body: 'Study a book of the Bible together at a table of women who\u2019ll pray for you all season.', care: { kids: 'Free childcare at the morning group', food: 'Coffee and snacks' },
         done: false, signed: !!(S.connectWbs || {})[S.campus], cta: ['Sign me up', 'connect.wbsSignup', ''], go: '/connect/womens' },
       m.woman && m.kids && mo && { id: 'moms', title: 'Moms Connect', when: `${mo.when} · starts ${mo.starts}`, img: 'media/ev-e5.jpg',
-        why: 'For women: moms with kids at home.', body: `Coffee, a short talk and real friendships with other moms. ${mo.where}.`, care: { kids: 'Free childcare, newborn to 5th grade', food: 'Breakfast provided' },
+        why: 'For women: expecting or already a mom.', body: `Dinner, teaching, conversation and new friends who get this season of life. ${mo.where}.`, care: { kids: 'Childcare provided', food: 'Dinner provided' },
         done: false, signed: !!(S.moms || {})[S.campus], cta: ['Count me in', 'next.moms', ''] },
       { id: 'group', title: 'Join a LifeGroup', when: g ? `${g.name} · ${g.day}s ${g.time}` : '', img: null,
         why: g ? (m.kids ? 'This one has childcare.' : S.persona === 'youngadult' ? 'Other young adults near you.' : S.persona === 'older' ? 'Meets in the daytime.' : 'A good first group near you.') : '',

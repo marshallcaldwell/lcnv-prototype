@@ -3,7 +3,7 @@
 // that is all this uses: four tabs of lists, and Now Playing. Devotionals and kids' questions are read aloud with
 // the browser's speech voice; sermons only simulate playback; songs hand off to the member's music app.
 (() => {
-  // Drive-time devotionals for the week of "The Carol" (invented sample content, written from the sermon).
+  // Fallback only: the car reads today's devotional from DEVOTIONALS (the church's own posts) via devoToday().
   const DEVOS = {
     sunday: { title: 'Good news on the night shift', ref: 'Luke 2:10', text: 'The angels didn\u2019t wait for a palace. They sang to shepherds working the night shift. Whatever shift you\u2019re on today, the news is for you too: a Savior is born. On the drive, name one ordinary place where you need that good news this week.' },
     monday: { title: 'Ordinary people, first', ref: 'Luke 2:8', text: 'God chose ordinary people to hear the first Christmas news. Not the important, not the polished. If you feel ordinary this Monday, you\u2019re in good company. Ask God to meet you in the most ordinary part of your day.' },
@@ -16,13 +16,13 @@
   const voice = !!window.speechSynthesis;
   const kidsWereIn = () => persona().kids && (S.when !== 'sunday' || Object.keys(S.checkins || {}).length > 0) && S.when !== 'surge';
   const clock = () => now().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
-  const devo = () => DEVOS[S.when] || DEVOS.monday;
+  const devo = () => { const d = window.devoToday ? devoToday() : null; return d ? { title: d.title, ref: d.ref || 'LifeChurch', text: [d.text, d.ask || '', d.pray ? 'Pray: ' + d.pray : ''].filter(Boolean).join(' ') } : DEVOS[S.when] || DEVOS.monday; };
 
   // What each tab lists. Each item: {id, title, sub, art, kind: 'read'|'audio'|'song'|'live', ...}
   function items(t) {
     const d = devo(), w = window.WORSHIP;
     if (t === 'drive') {
-      const out = [{ id: 'devo', kind: 'read', title: `Today\u2019s devotional: ${d.title}`, sub: `${d.ref} · about 1 minute`, art: 'media/series.jpg', lines: [d.title + '.', d.ref + '.', d.text] }];
+      const out = [{ id: 'devo', kind: 'read', title: `Today\u2019s devotional: ${d.title}`, sub: `${d.ref} · from LifeChurch · about 1 minute`, art: 'media/series.jpg', lines: [d.title + '.', d.ref + '.', d.text] }];
       if (kidsWereIn()) KIDS.forEach(k => {
         const L = KIDS_LESSON[k.group]; if (!L) return;
         out.push({ id: 'q-' + k.id, kind: 'read', kid: k, title: `Questions for ${k.first}`, sub: `${KIDS_LESSON.story} · ${L.questions.length} questions`, art: 'media/kids-video.jpg',

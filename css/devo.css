@@ -1,0 +1,29 @@
+/* Devotionals (js/screens/devo.js): quote cards in the style of the church's Instagram graphics. */
+.dv-card { position: relative; aspect-ratio: 4/5; max-height: 460px; width: 100%; border-radius: 8px; overflow: hidden; background: #0b0b0b; color: #fff; }
+.dv-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) brightness(.35); }
+.dv-ov { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: 28px 24px; }
+.dv-k { font: 800 .72em/1 Montserrat, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--lime); margin-bottom: 14px; }
+.dv-q { font: 800 1.35em/1.25 Montserrat, sans-serif; margin: 0; }
+.dv-ref { margin-top: 16px; font-weight: 700; color: var(--lime); }
+.dv-body { display: flex; flex-direction: column; gap: 14px; }
+.dv-read { align-self: flex-start; display: inline-flex; gap: 8px; align-items: center; background: none; border: 1px solid var(--line); color: var(--text); border-radius: 20px; padding: 8px 14px; font: inherit; font-weight: 600; cursor: pointer; }
+.dv-read .ic { width: 16px; height: 16px; }
+.dv-ask { border-left: 3px solid var(--lime); padding: 2px 0 2px 12px; }
+.dv-ask p { margin: 4px 0 0; font-weight: 600; }
+.dv-acts { display: flex; gap: 10px; flex-wrap: wrap; }
+.dv-today { display: block; position: relative; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; text-align: left; }
+.dv-today .dv-card { aspect-ratio: 16/11; }
+.dv-today .dv-q { font-size: 1.1em; }
+.dv-today-k { position: absolute; right: 14px; bottom: 12px; color: var(--lime); font-weight: 800; }
+.dv-t18s { gap: 12px; }
+.dv-t18 { flex: none; width: 118px; display: flex; flex-direction: column; color: var(--text); text-decoration: none; }
+.dv-t18-ph { position: relative; aspect-ratio: 4/5; border-radius: 6px; overflow: hidden; background: #1a1a1a; margin-bottom: 6px; display: grid; place-items: center; }
+.dv-t18-ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+.dv-t18-in { font: 800 1.6em Montserrat, sans-serif; color: #666; }
+.dv-t18-d { position: absolute; left: 6px; bottom: 6px; background: var(--lime); color: #111; font-size: .7em; font-weight: 800; padding: 2px 6px; border-radius: 3px; }
+.dv-t18 b { font-size: .85em; line-height: 1.2; }
+.dv-t18 > span:last-child { font-size: .72em; color: var(--muted); line-height: 1.25; }
+.h-devo { display: block; width: 100%; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; margin-top: 10px; }
+.h-devo .dv-card { aspect-ratio: 16/9; }
+.h-devo .dv-q { font-size: 1.05em; }
+.h-devo .dv-ov { padding: 18px; }
