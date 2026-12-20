@@ -313,7 +313,7 @@
       const past = { x3: ['monday', 'midweek', 'christmaseve'], x4: ['christmaseve'] };
       const list = EVENTS.filter(e => !e.christmas && !(past[e.id] || []).includes(S.when) && (!e.campus || e.campus === S.campus) && e.tags.some(t => tags.includes(t)) && (!e.go || !e.go.includes('womens') || feature('wbs'))).slice(0, 3);
       return card({ kicker: 'Coming up for you', ic: 'cal', title: S.persona === 'parent' ? 'For your family' : 'Picked for you',
-        inner: `<div class="list h-list">${list.map(e => row({ icon: 'cal', title: e.name, sub: e.when, go: e.go || `/connect/event/${e.id}`, right: e.campus ? campusTag(e.campus) : '' })).join('')}</div>${more('See all events', { go: '/connect/events' })}` });
+        inner: `<div class="list h-list">${list.map(e => row({ icon: 'cal', img: e.img, title: e.name, sub: e.when, go: e.go || `/connect/event/${e.id}`, right: e.campus ? campusTag(e.campus) : '' })).join('')}</div>${more('See all events', { go: '/connect/events' })}` });
     },
     hub() {
       if (!feature('hub') || !onCampus()) return '';
@@ -402,6 +402,35 @@
         <div class="h-q"><span class="tag">Ride home question</span><p>${esc(d.question)}</p></div>
         ${actions(cta(`Open night ${d.day}`, { go: `/surge/day/${d.day}` }), more('Surge hub', { go: '/surge' }))}</article>`;
     },
+    // Song requests and the Christmas Eve carol vote (worship.js). Vote card: Sunday and Monday, while voting is open.
+    songVote() {
+      if (!feature('songs') || !window.WORSHIP || WORSHIP.voteState() !== 'open') return '';
+      const W = WORSHIP, v = W.myVotes(), t = W.tally().slice(0, 3), max = t[0].n;
+      const top = `<div class="w-hc-top">${t.map(x => `<div><i style="width:${Math.round(x.n / max * 38)}%"></i><span>${esc(W.song(x.id).title)}</span></div>`).join('')}</div>`;
+      return card({ kicker: 'Christmas Eve carols', ic: 'music', title: v.length ? `You picked ${v.length} of 3` : 'Pick the carols for Christmas Eve',
+        body: v.length ? `Here\u2019s the top three so far. Voting closes ${esc(SONG_VOTE.closes)}.` : `${W.voters().toLocaleString('en-US')} people have voted. The top three are sung at every Christmas Eve service. Closes ${esc(SONG_VOTE.closes)}.`,
+        inner: (v.length ? top : '') + actions(cta(v.length ? 'See the results' : 'Vote now', { go: '/worship', icon: 'music' }), more('Request a song', { go: '/worship' })) });
+    },
+    // Today's songs on Sunday, with a way to request one.
+    songSet() {
+      if (!feature('songs')) return '';
+      return card({ kicker: 'Today\u2019s songs', ic: 'music', title: SONGS.find(x => x.id === SET_TODAY[0].song).title + ' and 4 more',
+        inner: `<ol class="w-hc-set">${SET_TODAY.map(x => `<li>${esc(SONGS.find(s => s.id === x.song).title)}${x.requests ? `<b>${x.requests} requests</b>` : ''}</li>`).join('')}</ol>${actions(more('Request a song', { go: '/worship' }))}` });
+    },
+    // After voting closes: the result, and whether this person's picks made it.
+    songResult() {
+      if (!feature('songs') || !window.WORSHIP || WORSHIP.voteState() !== 'closed') return '';
+      const W = WORSHIP, top = W.topPicks(), mine = W.myVotes().filter(id => top.includes(id));
+      return card({ kicker: 'Christmas Eve carols', ic: 'music', title: 'The carols are in',
+        body: `${mine.length ? `${mine.length === 1 ? 'Your pick made it' : `${mine.length} of your picks made it`}. ` : ''}${W.voters().toLocaleString('en-US')} people voted. On Christmas Eve we\u2019ll sing ${top.map(id => esc(W.song(id).title)).join(', ')}.`,
+        inner: actions(more('See the results', { go: '/worship' })) });
+    },
+    songEve() {
+      if (!feature('songs') || !window.WORSHIP) return '';
+      const W = WORSHIP, set = W.eveSet(), v = W.myVotes();
+      return card({ kicker: 'Tonight\u2019s carols', ic: 'music', title: 'Picked by the church',
+        inner: `<ol class="w-hc-set">${set.map(id => `<li>${esc(W.song(id).title)}${v.includes(id) ? '<b>Your pick</b>' : id === 'silent' ? '<b>Candlelight</b>' : ''}</li>`).join('')}</ol>${actions(more('All songs and requests', { go: '/worship' }))}` });
+    },
     surgeServe() {
       if (!feature('surge')) return '';
       return card({ kicker: `Surge · ${campus().name}`, ic: 'hand', title: 'Surge needs crew for tomorrow night', body: `${esc(campus().surge.nights)}. Snack team and crew leaders still needed. Background check required.`, inner: more('I can help', { go: '/connect/serve' }) });
@@ -425,12 +454,12 @@
         if (p === 'parent') add('checkin');
         if (p === 'guest') add('imnew');
         if (p === 'older') add('notes', 'prayer');
-        add('notes', 'christmas', 'cocoa', 'announcements', 'hub', 'prayer', 'events', 'connect', 'serve');
+        add('notes', 'songSet', 'christmas', 'songVote', 'cocoa', 'announcements', 'hub', 'prayer', 'events', 'connect', 'serve');
       } else {
         add('live');
         if (p === 'guest') add('imnew');
         if (p === 'older') add('notes', 'prayer');
-        add('notes', 'christmas', 'cocoa', 'announcements', 'prayer', 'events', 'connect', 'serve');
+        add('notes', 'christmas', 'songVote', 'cocoa', 'announcements', 'prayer', 'events', 'connect', 'serve');
       }
       return out;
     }
@@ -438,15 +467,15 @@
       if (onCampus()) {
         if (p === 'parent') add('eveKids');
         if (p === 'guest') add('imnew');
-        add('merry', 'notes', 'candle', 'offering', 'hub', 'prayer', 'nextSunday');
+        add('merry', 'notes', 'candle', 'songEve', 'offering', 'hub', 'prayer', 'nextSunday');
       } else {
-        add('live', 'merry', 'notes', 'candle', 'offering', 'prayer', 'nextSunday');
+        add('live', 'merry', 'notes', 'candle', 'songEve', 'offering', 'prayer', 'nextSunday');
       }
       return out;
     }
     if (p === 'guest') add('imnew', w === 'surge' ? 'times' : 'christmas', 'times', 'firststeps');
     if (w === 'surge' && p !== 'guest') add(p === 'parent' && feature('surge') ? 'surge' : 'surgeServe');
-    if (w === 'monday' || w === 'midweek') add('christmas');
+    if (w === 'monday' || w === 'midweek') add('christmas', w === 'monday' ? 'songVote' : 'songResult');
     if (p === 'older') add('replay', 'notesRecap', 'prayer', 'events');
     if (p === 'youngadult') add('mygroup', 'events', 'serve');
     if (w === 'monday') add('kidsq', 'christmas', 'notesRecap', 'guide', 'streak', 'replay');
@@ -488,6 +517,12 @@
   function inboxItems() {
     const p = S.persona, c = campus(), items = [];
     const push = (ic, title, body, time, go, extra = {}) => items.push(Object.assign({ ic, title, body, time, go }, extra));
+    // Song requests: a request the worship team planned, and the carol results after voting closes.
+    if (feature('songs') && window.WORSHIP) {
+      const pl = WORSHIP.planned(), mineP = WORSHIP.myRequests().filter(r => pl[r.id]);
+      mineP.forEach(r => push('music', 'Your song request made the set', `${WORSHIP.song(r.song).title} is planned for ${pl[r.id]} at ${c.name}. Thanks for asking.`, 'Just now', '/worship'));
+      if (WORSHIP.voteState() === 'closed' && S.when === 'midweek') push('music', 'The Christmas Eve carols are in', `${WORSHIP.topPicks().map(id => WORSHIP.song(id).title).join(', ')}. See how the vote went.`, 'Tue 12:05 PM', '/worship');
+    }
     const days = xmasDays(c), xmasTx = days.map(d => `${d.day.replace(/^\w+, /, '')} ${timesTx(d.times)}`).join(' · ');
     const reminder = (time) => push('star', `${CHRISTMAS.name} at ${c.name}`, `${xmasTx}. Invite someone to sit with you.`, time, '/invite');
     if (S.when === 'sunday' || S.when === 'christmaseve') {
@@ -510,6 +545,7 @@
       }
     }
     if (S.when === 'monday') {
+      if (feature('songs') && !(S.songVotes || []).length) push('music', 'Pick the carols for Christmas Eve', `Voting closes ${SONG_VOTE.closes}. ${SONG_VOTE.voters.toLocaleString('en-US')} people have voted so far.`, '8:00 AM', '/worship');
       if (p === 'parent') push('kids', 'Question of the day', `${KIDS_LESSON.preschool.questions[0]} Plus Mia and Eli\u2019s memory verse.`, '7:15 AM', '/kids/recap');
       push('note', 'Your notes and highlights from Sunday', `${SERMON.title}. The transcript is posted too.`, '7:00 AM', '/notes');
       reminder('7:00 AM');
@@ -584,6 +620,7 @@
         <button class="photo h-live-ph" data-go="/live"><div class="art art-christmas"></div><div class="ov">${liveLabel(ls)}<div class="kicker">${esc(liveTitle)}</div><div class="ptitle">${esc(t.title)}</div><div class="pbody">${esc(t.series)} · ${esc(t.part)} · ${esc(pastor())}</div></div></button>
         ${actions(cta(ls.status === 'replay' ? 'Watch the replay' : 'Join live', { go: '/live', icon: 'play' }), more(isChristmasEve() ? 'Christmas Eve notes' : 'Sermon notes', { go: '/notes' }))}</div>
         ${section('Current series', `<div class="h-series art-christmas"><div class="kicker">Series · ${SERIES.parts.length} parts · Advent 2026</div><div class="ptitle">${esc(SERIES.name)}</div></div><div class="h-msgs h-serlist">${seriesHtml()}</div>`)}
+        ${feature('songs') ? section('', `<div class="list">${row({ icon: 'music', title: WORSHIP && WORSHIP.voteState() === 'open' ? 'Pick the carols for Christmas Eve' : 'Request a song', sub: 'Song requests, the carol vote and this week\u2019s songs', go: '/worship' })}</div>`) : ''}
         ${section('Past messages', `<label class="h-search">${icon('search')}<input class="input" type="search" placeholder="Search messages, series, speakers" value="${attr(watchQuery)}" data-input="home.search" aria-label="Search past messages"></label><div id="hMsgs" class="h-msgs">${msgsHtml()}</div>`, { right: `<span class="tiny muted">YouTube</span>` })}`,
       after: () => liveTicker(),
     };

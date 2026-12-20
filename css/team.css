@@ -1,0 +1,39 @@
+/* Meet the staff (js/screens/team.js). Headshots are the church's black-and-white portraits. */
+.t-head { position: relative; aspect-ratio: 16/9; overflow: hidden; color: #fff; background: #111; }
+.t-head img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.t-head-ov { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 16px; background: linear-gradient(180deg, rgba(0,0,0,0) 25%, rgba(0,0,0,.88)); }
+.t-head .kicker { color: var(--lime); }
+.t-head p { margin: 4px 0 0; font-size: .9em; opacity: .9; }
+.t-chips { padding-top: 12px; padding-bottom: 4px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+.t-chips .chip { flex: none; }
+.t-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.t-card { display: flex; flex-direction: column; text-align: left; color: var(--text); }
+.t-ph { aspect-ratio: 4/5; overflow: hidden; border-radius: 6px; background: #111; margin-bottom: 8px; }
+.t-ph img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; }
+.t-n { font: 800 .9em/1.2 Montserrat, sans-serif; text-transform: uppercase; }
+.t-r { font-size: .8em; color: var(--muted); line-height: 1.3; margin-top: 2px; }
+.t-foot { padding-bottom: 24px; }
+.t-hero { position: relative; aspect-ratio: 4/4.2; overflow: hidden; background: #0a0a0a; color: #fff; }
+.t-hero-a { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 18%; }
+.t-hero-ov { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 16px; background: linear-gradient(180deg, rgba(0,0,0,0) 50%, rgba(0,0,0,.9)); }
+.t-hero .kicker { color: var(--lime); }
+.t-hero-n { font: 800 1.7em/1.05 Montserrat, sans-serif; text-transform: uppercase; margin: 2px 0; }
+.t-hero-r { font-size: .9em; opacity: .9; }
+.t-acts { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.t-asks { flex-wrap: wrap; }
+.t-ask { pointer-events: none; }
+.t-msgs { display: flex; flex-direction: column; gap: 10px; }
+.t-msg { display: flex; gap: 12px; align-items: center; text-align: left; color: var(--text); }
+.t-thumb { position: relative; width: 132px; aspect-ratio: 16/9; border-radius: 4px; overflow: hidden; flex: none; background: #111; }
+.t-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.t-play { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; }
+.t-play .ic { width: 28px; height: 28px; filter: drop-shadow(0 1px 4px rgba(0,0,0,.6)); }
+.t-len { position: absolute; right: 4px; bottom: 4px; background: rgba(0,0,0,.8); color: #fff; font-size: .7em; padding: 1px 4px; border-radius: 2px; }
+.t-mt { display: flex; flex-direction: column; min-width: 0; }
+.t-mt span { font-size: .8em; color: var(--muted); }
+.t-alt { border-radius: 6px; overflow: hidden; }
+.t-alt img { width: 100%; display: block; }
+.t-note { width: 100%; font: inherit; font-size: 16px; margin: 8px 0 12px; resize: vertical; }
+.t-av { width: 40px; height: 40px; border-radius: 50%; overflow: hidden; flex: none; background: var(--surface2); }
+.t-av img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; display: block; }
+.g-pastor { margin: 8px 0 0; }

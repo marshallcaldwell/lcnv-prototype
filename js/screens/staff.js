@@ -7,9 +7,9 @@
   const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
   const DAY_IDX = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6, Sunday: 0, Monday: 1, Tuesday: 2, Wednesday: 3, Thursday: 4, Friday: 5, Saturday: 6 };
   const SCOPE_OWNERS = ['Kids', 'Content'];
-  const GROUPS_LEAD = { reno: 'Chris Tan', sparks: 'Mia Fernandez' };
+  const GROUPS_LEAD = { reno: 'Michelle Fraunfelder', sparks: 'Emma Menesini' };
   const CARE = {
-    reno: ['Mark Ellis, Care Pastor', 'Reno prayer team (volunteers)'],
+    reno: ['Tom Chism, Senior Associate Pastor, Care & Prayer', 'Reno prayer team (volunteers)'],
     sparks: ['Jericho Toilolo, Location Pastor', 'Sue Park, Sparks care team'],
   };
   const EXTRA_QUEUE = [
@@ -199,6 +199,7 @@
           <button class="card s-card" data-go="/staff/import">${icon('sparkle')}<span class="s-card-t">AI import</span><span class="s-card-s">${S.notesApproved ? 'Christmas Eve notes approved' : rejected ? 'Draft rejected' : '1 draft to review · 3 flags'}</span></button>
           <button class="card s-card" data-go="/staff/prayer">${icon('pray')}<span class="s-card-t">Prayer queue</span><span class="s-card-s">${q.length} waiting at ${esc(campus().name)}${q.some(x => x.urgent) ? ' · 1 urgent' : ''}</span></button>
           <button class="card s-card" data-go="/staff/features">${icon('settings')}<span class="s-card-t">Feature controls</span><span class="s-card-s">${offCount()} switched off</span></button>
+          ${feature('songs') ? `<button class="card s-card" data-go="/staff/songs">${icon('music')}<span class="s-card-t">Song requests</span><span class="s-card-s">${SONG_REQUESTS.filter(r => r.campus === S.campus).length + (S.songRequests || []).filter(r => r.campus === S.campus).length} at ${esc(campus().name)} · carol vote</span></button>` : ''}
           <button class="card s-card" data-go="/staff/social">${icon('share')}<span class="s-card-t">Social calendar</span><span class="s-card-s">${review} need${review === 1 ? 's' : ''} review</span></button>
         </div>
         ${S.notesApproved ? '' : btn('Review Christmas Eve AI draft', { go: '/staff/import', cls: 'block', icon: 'sparkle' })}

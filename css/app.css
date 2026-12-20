@@ -247,6 +247,11 @@ p { line-height: 1.5; margin: 0 0 10px; }
   .phone-wrap { height: 100%; }
   .phone { width: 100%; height: 100%; border: 0; border-radius: 0; box-shadow: none; }
   .statusbar { display: none; }
+  /* On a real phone the device draws its own status bar; keep the app's header clear of the notch
+     when it's opened full screen from the Home Screen. */
+  .phone { padding-top: env(safe-area-inset-top); }
+  .phone::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: env(safe-area-inset-top); background: var(--head); z-index: 5; }
+  .demo-fab { bottom: calc(86px + env(safe-area-inset-bottom)) !important; }
   .tabs { padding-bottom: max(8px, env(safe-area-inset-bottom)); }
   .demo { position: fixed; inset: auto 0 0 0; width: auto; max-height: 75vh; z-index: 50; transform: translateY(105%); transition: transform .25s; border-radius: 12px 12px 0 0; }
   .demo.open { transform: none; }
@@ -254,3 +259,35 @@ p { line-height: 1.5; margin: 0 0 10px; }
 }
 @media (max-height: 900px) and (min-width: 821px) { .phone { height: calc(100vh - 48px); } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* Photo thumbnail in a list row (events and other rows that have a picture) */
+.li-ph { width: 52px; height: 52px; border-radius: 6px; overflow: hidden; flex: none; background: var(--surface2); }
+.li-ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* Real photos in place of the placeholder colour art. Every .art block now shows one of the church's own
+   photos (lifechurchnv.com, saved in media/), lightly shaded so overlaid text stays readable. The series
+   graphic is the real "A Classic Christmas" artwork. */
+.art { background-color: #1b1b1b; background-position: center; background-size: cover; }
+.art-default { background-image: linear-gradient(rgba(0,0,0,.2), rgba(0,0,0,.2)), url(../media/photo-campus-reno.jpg); }
+.art-christmas { background-image: url(../media/series.jpg); }
+.art-lights { background-image: linear-gradient(rgba(0,0,0,.15), rgba(0,0,0,.15)), url(../media/ev-x3.jpg); background-position: center 35%; }
+.art-kids { background-image: linear-gradient(rgba(0,0,0,.15), rgba(0,0,0,.15)), url(../media/kids-video.jpg); }
+.art-surge { background-image: linear-gradient(rgba(0,0,0,.15), rgba(0,0,0,.15)), url(../media/surge.jpg); background-position: center 30%; }
+.art-study { background-image: linear-gradient(rgba(0,0,0,.15), rgba(0,0,0,.15)), url(../media/ev-e4.jpg); background-position: center 30%; }
+.art-start { background-image: linear-gradient(rgba(0,0,0,.15), rgba(0,0,0,.15)), url(../media/ev-e8.jpg); background-position: center 30%; }
+.art-give { background-image: linear-gradient(rgba(0,0,0,.15), rgba(0,0,0,.15)), url(../media/story-serve.jpg); }
+.art-water { background-image: url(../media/ev-e1.jpg); }
+.art-fresh { background-image: linear-gradient(rgba(0,0,0,.2), rgba(0,0,0,.2)), url(../media/hero-people.jpg); }
+
+/* Native-app feel: no grey tap flash, no text selection on controls, a press state, no page bounce,
+   real status-bar icons, and a short launch screen with the church's leaf icon. */
+html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; }
+.phone { overscroll-behavior: none; }
+.phone button, .phone .li, .phone .chip, .phone .tab { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.phone button:active, .phone .li:active { transform: scale(.98); filter: brightness(.92); transition: transform .08s ease, filter .08s ease; }
+.sb-icons { display: inline-flex; gap: 6px; align-items: center; }
+.sb-icons svg { fill: currentColor; display: block; }
+.splash { position: absolute; inset: 0; z-index: 60; background: #151515; display: grid; place-items: center; transition: opacity .35s ease, visibility .35s; }
+.splash img { width: 96px; height: 96px; }
+.splash.gone { opacity: 0; visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { .splash { transition: none; } .phone button:active, .phone .li:active { transform: none; } }

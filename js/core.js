@@ -156,9 +156,9 @@ function photoCard({ img, art, kicker, title, body, go, act, arg, tall, badge })
   return `<button class="photo ${tall ? 'tall' : ''}" ${a}>${bg}<div class="ov">${badge || ''}${kicker ? `<div class="kicker">${esc(kicker)}</div>` : ''}<div class="ptitle">${esc(title)}</div>${body ? `<div class="pbody">${esc(body)}</div>` : ''}</div></button>`;
 }
 // Tappable list row.
-function row({ icon: ic, title, sub, go, act, arg, right, cls }) {
+function row({ icon: ic, img, title, sub, go, act, arg, right, cls }) {
   const a = go ? `data-go="${attr(go)}"` : act ? `data-act="${attr(act)}" data-arg="${attr(arg ?? '')}"` : '';
-  return `<button class="li ${cls || ''}" ${a}>${ic ? `<span class="li-ic">${icon(ic)}</span>` : ''}<span class="li-tx"><span class="li-t">${esc(title)}</span>${sub ? `<span class="li-s">${esc(sub)}</span>` : ''}</span>${right != null ? `<span class="li-r">${right}</span>` : icon('chev', 'li-chev')}</button>`;
+  return `<button class="li ${cls || ''}" ${a}>${img ? `<span class="li-ph"><img src="${attr(img)}" alt="" loading="lazy" onerror="this.parentNode.remove()"></span>` : ic ? `<span class="li-ic">${icon(ic)}</span>` : ''}<span class="li-tx"><span class="li-t">${esc(title)}</span>${sub ? `<span class="li-s">${esc(sub)}</span>` : ''}</span>${right != null ? `<span class="li-r">${right}</span>` : icon('chev', 'li-chev')}</button>`;
 }
 function section(title, inner, opts = {}) {
   return `<section class="sec">${title ? `<div class="sec-h"><h2 class="h2">${esc(title)}</h2>${opts.right || ''}</div>` : ''}${inner}</section>`;
@@ -275,7 +275,7 @@ act('setLook', v => set({ look: v }));
 act('toggleLarge', () => set({ large: !S.large }));
 act('toggleSimple', () => set({ simple: !S.simple }));
 act('setWhere', v => set({ where: v }));
-act('ext', (label) => toast(`Would open ${label} (not in the prototype)`));
+act('ext', (label) => toast(`Opening ${label}\u2026`));
 
 function bindEvents() {
   document.addEventListener('click', e => {

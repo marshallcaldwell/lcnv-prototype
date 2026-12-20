@@ -26,10 +26,10 @@
     ['Neighborhood schools', 'Coats, shoes and Christmas gifts for kids who need them'],
   ];
   const FUND_STORIES = {
-    christmas: { ...IMPACT.stories[0], art: 'christmas', area: 'the Christmas Offering' },
+    christmas: { ...IMPACT.stories[0], art: 'give', area: 'the Christmas Offering' },
     general: { title: 'Family packs for Christmas', body: 'General fund gifts paid for the family activity packs kids get at the door at Christmas at LifeChurch, at both campuses.', art: 'kids', area: 'Ministries' },
-    missions: { title: '600 winter coats', body: 'Missions & outreach gifts bought coats for kids at six Reno and Sparks schools this winter.', art: 'give', area: 'Missions & outreach' },
-    building: { title: 'A safer kids entrance', body: 'Building gifts paid for new check-in kiosks and a secure kids entrance at Sparks.', art: 'start', area: 'Building fund' },
+    missions: { title: '600 winter coats', body: 'Missions & outreach gifts bought coats for kids at six Reno and Sparks schools this winter.', art: 'kids', area: 'Missions & outreach' },
+    building: { title: 'A safer kids entrance', body: 'Building gifts paid for new check-in kiosks and a secure kids entrance at Sparks.', art: 'default', area: 'Building fund' },
   };
   const NOTIF_CATS = [
     ['sundays', 'Sundays', 'Saturday reminder, going live, your notes on Monday'],
@@ -158,7 +158,7 @@
       ${section('Campus', `<div class="seg" role="group" aria-label="Campus">${Object.values(CAMPUSES).map(c => `<button class="${draftCampus() === c.id ? 'on' : ''}" data-act="give.campus" data-arg="${c.id}" aria-pressed="${draftCampus() === c.id}">${esc(c.name)}</button>`).join('')}</div>
         <p class="tiny muted g-note">${draftCampus() === S.campus ? 'Your campus.' : `Designated to ${esc(CAMPUSES[draftCampus()].name)}, not your home campus.`}</p>`)}
       ${section('How often', `<div class="chips">${FREQS.map(([id, l]) => `<button class="chip ${draft.freq === id ? 'on' : ''}" data-act="give.freq" data-arg="${id}" aria-pressed="${draft.freq === id}">${l}</button>`).join('')}</div>`)}
-      ${section('Pay with', `<div class="list">${row({ icon: 'give', title: 'Visa ending 4242 (sample)', sub: 'Or Apple Pay · no real payment in the prototype', act: 'give.method', right: '<span class="tag">Change</span>' })}</div>`)}
+      ${section('Pay with', `<div class="list">${row({ icon: 'give', title: 'Visa ending 4242 (sample)', sub: 'Or Apple Pay', act: 'give.method', right: '<span class="tag">Change</span>' })}</div>`)}
       ${xmas() ? `<div class="sec"><div class="card flat g-yearend">${icon('cal')}<span><b>Gifts by Dec 31 count for 2026.</b> <span class="small muted">${signedIn() ? 'Your 2026 giving statement comes in January.' : 'Your email receipt counts as your record.'}</span>
         ${signedIn() ? more('Giving statement', { act: 'give.yearStatement' }) : ''}</span></div></div>` : ''}
       <div class="sec">
@@ -507,7 +507,7 @@
           <div class="g-pick-t"><b>${esc(c.full)}</b>${campusTag(c.id)}</div>
           <p class="small muted">${esc(c.address)}</p>
           ${optChips(c.id, o => !!p && p.campus === c.id && p.o.id === o.id, 'give.plan')}
-          <p class="tiny muted g-note">${esc(c.pastor)}, ${esc(c.pastorTitle)}</p>
+          ${staffByName(c.pastor) && window.staffRow ? `<div class="list g-pastor">${staffRow(staffByName(c.pastor), `${c.pastorTitle} · say hi before you visit`)}</div>` : `<p class="tiny muted g-note">${esc(c.pastor)}, ${esc(c.pastorTitle)}</p>`}
         </div>`).join(''))}
       ${section('What to expect', expect(campus(), xmas()))}
       ${section('Kids', `<div class="card"><p class="small">${xmas() ? esc(CHRISTMAS.kids) + ' On regular Sundays, ' : ''}LCKids has rooms for infants through 5th grade at both campuses. Pre-register so check-in takes seconds.</p>${more('Pre-register kids', { go: '/kids/preregister' })}</div>`)}
@@ -558,6 +558,7 @@
       <div class="g-more-lists">
       ${section('', `<div class="list">${order.map(k => MORE_ITEMS[k]()).join('')}</div>`)}
       ${section('About LifeChurch', `<div class="list">
+        ${row({ icon: 'users', title: 'Meet the staff', sub: 'Pastors and staff at Reno and Sparks', go: '/team' })}
         ${row({ icon: 'info', title: 'Who we are', act: 'ext', arg: LINKS.who, right: icon('link', 'li-chev') })}
         ${row({ icon: 'book', title: 'What we believe', act: 'ext', arg: LINKS.believe, right: icon('link', 'li-chev') })}
         ${row({ icon: 'chat', title: 'Call (775) 852-3833', sub: 'Church office', act: 'ext', arg: LINKS.call, right: '' })}
@@ -639,7 +640,7 @@
       title: 'Profile', tab: 'more',
       html: `<div class="pad"><div class="g-prof g-prof-lg"><span class="g-av">${icon('users')}</span><span class="li-tx"><span class="g-prof-n">Guest</span><span class="li-s">Visiting for the first time</span></span></div>
         <p class="small muted">You can watch, give and plan a visit without an account. An account lets you check in kids, save notes and join a group.</p>
-        ${btn('Create an account', { act: 'ext', arg: 'account sign-up (not in the prototype)', cls: 'block' })}
+        ${btn('Create an account', { act: 'ext', arg: 'account sign-up', cls: 'block' })}
         <div class="g-gap">${more('Plan your visit', { go: '/plan-visit' })}</div></div>`,
     });
     const h = HOUSEHOLDS[S.persona] || HOUSEHOLDS.youngadult;
@@ -668,7 +669,7 @@
       ${xmas() ? `<div class="card flat g-xnote">${icon('star', 'g-gold')}<span class="small">${esc(CHRISTMAS.closed)}</span></div>` : ''}</div>
     ${Object.values(CAMPUSES).map(c => `<div class="px"><div class="card g-campus ${c.id === S.campus ? 'accent' : ''}">
       <div class="g-pick-t"><span class="h2">${esc(c.full)}</span>${c.id === S.campus ? '<span class="tag tag-on">My campus</span>' : ''}</div>
-      <p class="small muted">${esc(c.pastor)}, ${esc(c.pastorTitle)}</p>
+      ${staffByName(c.pastor) && window.staffRow ? `<div class="list g-pastor">${staffRow(staffByName(c.pastor), c.pastorTitle)}</div>` : `<p class="small muted">${esc(c.pastor)}, ${esc(c.pastorTitle)}</p>`}
       <div class="g-kv">${icon('pin')}<span>${esc(c.address)}</span></div>
       ${xmas() ? `<div class="g-kv">${icon('star', 'g-gold')}<span><b>${esc(CHRISTMAS.name)}:</b> ${esc(xmasTimes(c))}</span></div>` : ''}
       <div class="g-kv">${icon('clock')}<span>Sundays ${c.services.join(' & ')}${xmas() ? ` (next: ${esc(CHRISTMAS.nextSunday)})` : ''}</span></div>

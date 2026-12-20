@@ -23,8 +23,8 @@
 
   // Events not in EVENTS (youth lock-in, young adults ski day, Rooted cohort, Surge registration per campus).
   const LOCAL_EVENTS = [
-    { id: 'e10', name: 'Middle School Winter Lock-In', when: 'Fri, Jan 15 · 7:00 PM – Sat 7:00 AM', campus: 'reno', tags: ['youth'], action: 'Register' },
-    { id: 'e11', name: 'LCYoungAdults Ski Day', when: 'Sat, Jan 16 · carpools 7:30 AM', campus: null, tags: ['youngadult'], action: 'I\u2019m in' },
+    { id: 'e10', img: 'media/ev-e10.jpg', name: 'Middle School Winter Lock-In', when: 'Fri, Jan 15 · 7:00 PM – Sat 7:00 AM', campus: 'reno', tags: ['youth'], action: 'Register' },
+    { id: 'e11', img: 'media/ev-e11.jpg', name: 'LCYoungAdults Ski Day', when: 'Sat, Jan 16 · carpools 7:30 AM', campus: null, tags: ['youngadult'], action: 'I\u2019m in' },
     { id: 'x-rooted', name: 'Rooted · spring cohort', when: 'Starts Sun, Feb 21 · 10 weeks', campus: null, tags: ['adult', 'youngadult'], action: 'Sign up' },
     { id: 'x-surge-reno', name: 'Surge 2027 registration', when: 'Opens Mon, Mar 1 · camp June 21–25', campus: 'reno', tags: ['family'], action: 'Open Surge', go: '/surge', feature: 'surge' },
     { id: 'x-surge-sparks', name: 'Surge 2027 registration', when: 'Opens Mon, Mar 1 · camp July 12–16', campus: 'sparks', tags: ['family'], action: 'Open Surge', go: '/surge', feature: 'surge' },
@@ -49,25 +49,25 @@
     'x-surge-sparks': 'Summer day camp for age 4 through 5th grade. Registration opens March 1.',
   };
 
-  // Ministry page content. Leaders are invented except LCKids (campus().kidsLeads) and WBS (campus().wbs.leader).
+  // Ministry page content. Leaders are real staff (STAFF, linked to their profiles) except the WBS study leader (campus().wbs.leader), who is invented.
   const MIN = {
-    kids: { art: 'kids', img: null, groupFilter: g => g.childcare, eventTag: 'family',
+    kids: { art: 'kids', img: 'media/min-kids.jpg', groupFilter: g => g.childcare, eventTag: 'family',
       leaders: () => campus().kidsLeads,
       serve: 'Serve one Sunday a month in a kids room. Training provided; background check required.' },
-    youth: { art: 'surge', groupFilter: () => false, eventTag: 'youth',
-      leaders: () => [{ name: 'Nate Alvarez', role: 'Youth Pastor · Reno' }, { name: 'Brooke Hall', role: 'Middle School Director · Reno' }],
+    youth: { art: 'surge', img: 'media/min-youth.jpg', groupFilter: () => false, eventTag: 'youth',
+      leaders: () => [{ name: 'Brett Long', role: 'Youth Pastor' }, { name: 'Lydia Long', role: 'Youth Pastor' }, { name: 'Matt Sigrist', role: 'Youth Ministry' }],
       serve: 'Lead a small group on youth nights at Reno. Background check required.' },
-    youngadults: { img: PHOTO.community, groupFilter: g => g.type === 'Young adults', eventTag: 'youngadult',
-      leaders: () => S.campus === 'reno' ? [{ name: 'Chris Tan', role: 'Young Adults · Reno' }] : [{ name: 'Mariah Lopez', role: 'Young Adults · Sparks' }],
+    youngadults: { img: 'media/min-youngadults.jpg', groupFilter: g => g.type === 'Young adults', eventTag: 'youngadult',
+      leaders: () => S.campus === 'reno' ? [{ name: 'Michelle Fraunfelder', role: 'Reno Spiritual Formation & Connection' }] : [{ name: 'Emma Menesini', role: 'Spiritual Formation & Connection · Sparks' }],
       serve: 'Help host Thursday gatherings: hospitality, worship, setup.' },
-    adults: { img: PHOTO.community, groupFilter: g => g.type !== 'Young adults', eventTag: 'adult',
-      leaders: () => S.campus === 'reno' ? [{ name: 'Tom Chism', role: 'Groups Pastor · Reno' }] : [{ name: 'Lisa Moreno', role: 'Groups Director · Sparks' }],
+    adults: { img: 'media/min-adults.jpg', groupFilter: g => g.type !== 'Young adults', eventTag: 'adult',
+      leaders: () => [{ name: 'Rob Hans', role: 'Spiritual Formation & Connection Pastor' }, S.campus === 'reno' ? { name: 'Michelle Fraunfelder', role: 'Reno Spiritual Formation & Connection' } : { name: 'Emma Menesini', role: 'Spiritual Formation & Connection · Sparks' }],
       serve: 'Start or co-lead a LifeGroup. We\u2019ll train you and give you a weekly guide.' },
-    womens: { art: 'study', groupFilter: g => g.type === 'Women', eventTag: null,
+    womens: { art: 'study', img: 'media/min-womens.jpg', groupFilter: g => g.type === 'Women', eventTag: null,
       leaders: () => campus().wbs ? [{ name: campus().wbs.leader, role: `Women\u2019s Bible Study · ${campus().name}` }] : [],
       serve: 'Lead a table: guide discussion and pray for a few women each week.' },
-    family: { img: PHOTO.knowGod, groupFilter: g => g.childcare || /parent/i.test(g.stage), eventTag: 'family',
-      leaders: () => [{ name: 'Erin Pace', role: `Family Ministries · ${campus().name}` }],
+    family: { img: 'media/ev-e5.jpg', groupFilter: g => g.childcare || /parent/i.test(g.stage), eventTag: 'family',
+      leaders: () => S.campus === 'reno' ? [{ name: 'Lauren Meyer', role: 'Elementary Ministries Director/Pastor' }] : [{ name: 'Corinne Killgore', role: 'Elementary Ministry · Sparks' }],
       serve: 'Serve as a family: greeting, Hub table or Surge crew.' },
   };
 
@@ -137,20 +137,24 @@
 
   const off = (title, msg) => `<div class="scr-in"><div class="empty c-off">${icon('info')}<h3 class="h3">${esc(title)}</h3><p>${esc(msg)}</p>${more('Back to Connect', { go: '/connect' })}</div></div>`;
 
+  // Group photos by type: the church's own LifeGroups and ministry photos (media/).
+  const GROUP_IMG = { 'Co-ed': 'grp-coed', Men: 'grp-men', Women: 'grp-women', 'Young adults': 'grp-ya', Activity: 'ev-e11', Care: 'grp-care' };
+  const groupImg = g => `media/${g.campus === 'online' ? 'grp-online' : GROUP_IMG[g.type] || 'grp-coed'}.jpg`;
   function groupRow(g, opts = {}) {
     const sub = `${DAY_NAMES[g.day]}s ${g.time} · ${g.where}`;
-    return `<button class="c-grp" data-go="/connect/group/${g.id}">
+    return `<button class="c-grp c-grp-ph" data-go="/connect/group/${g.id}">
+      <span class="c-grp-img"><img src="${attr(groupImg(g))}" alt="" loading="lazy" onerror="this.parentNode.remove()"></span><span class="c-grp-body">
       <span class="c-grp-top">${campusTag(g.campus)}<span class="tag">${esc(g.type)}</span>${g.childcare ? '<span class="tag">Childcare</span>' : ''}${inGroup(g.id) ? '<span class="tag tag-on">Joined</span>' : ''}</span>
       <span class="c-grp-n">${esc(g.name)}</span>
       <span class="c-grp-s">${esc(sub)}</span>
       ${opts.short ? '' : `<span class="c-grp-s">${esc(g.stage)} · Led by ${esc(g.leader)}</span>`}
-    </button>`;
+    </span></button>`;
   }
   function eventRow(e) {
     const rs = (S.rsvps || []).includes(e.id);
     const x = isXmasEvent(e);
     return `<button class="c-ev ${x ? 'c-ev-xmas' : ''}" data-go="/connect/event/${e.id}">
-      <span class="c-ev-d">${icon(x ? 'star' : 'cal')}</span>
+      ${e.img ? `<span class="c-ev-ph"><img src="${attr(e.img)}" alt="" loading="lazy" onerror="this.parentNode.remove()"></span>` : `<span class="c-ev-d">${icon(x ? 'star' : 'cal')}</span>`}
       <span class="c-ev-tx"><span class="c-ev-n">${esc(e.name)}</span><span class="c-ev-w">${esc(e.when)}</span><span class="c-ev-tags">${campusTag(e.campus)}${rs ? '<span class="tag tag-on">Signed up</span>' : ''}</span></span>
       ${icon('chev', 'li-chev')}
     </button>`;
@@ -332,7 +336,7 @@
         ${id === 'youth' ? section('Groups', '<p class="small muted">Students meet in small groups by grade during youth nights. No sign-up needed: just come.</p>')
           : section('Groups', groups.length ? groups.map(g => groupRow(g, { short: true })).join('') : `<p class="small muted">No ${esc(m.name)} groups listed at ${esc(c.name)} yet.</p>`)}
         ${section('Watch and read', ministryContent(id))}
-        ${section('Leaders', `<div class="list">${leaders.map(l => row({ icon: 'users', title: l.name, sub: l.role, right: '' })).join('')}</div>`)}
+        ${section('Leaders', `<div class="list">${leaders.map(l => staffByName(l.name) && window.staffRow ? staffRow(staffByName(l.name), l.role) : row({ icon: 'users', title: l.name, sub: l.role, right: '' })).join('')}</div>`)}
         ${section('Serve', `<div class="card flat"><p class="small">${esc(M.serve)}</p>${more('See open spots', { go: '/connect/serve' })}</div>`)}`,
     };
   });
@@ -388,7 +392,7 @@
     const care = g.type === 'Care';
     return {
       title: g.name, tab: 'connect',
-      html: `<div class="sec"><div class="c-grp-top">${campusTag(g.campus)}<span class="tag">${esc(g.type)}</span>${g.childcare ? '<span class="tag">Childcare</span>' : ''}</div>
+      html: `<div class="c-ghero"><img src="${attr(groupImg(g))}" alt="" onerror="this.parentNode.remove()"></div><div class="sec"><div class="c-grp-top">${campusTag(g.campus)}<span class="tag">${esc(g.type)}</span>${g.childcare ? '<span class="tag">Childcare</span>' : ''}</div>
           <h1 class="h1 c-gtitle">${esc(g.name)}</h1><p class="muted">${esc(g.stage)}</p>
           <div class="list">${row({ icon: 'clock', title: `${DAY_NAMES[g.day]}s, ${g.time}`, sub: `Next: ${nextMeeting(g)}`, right: '' })}
             ${row({ icon: 'pin', title: g.where, sub: g.campus === 'online' ? 'Link sent when you join' : 'Address shared when you join', right: '' })}
@@ -446,7 +450,7 @@
     };
   });
   act('connect.wbsSignup', () => { set({ connectWbs: Object.assign({}, S.connectWbs, { [S.campus]: true }) }); toast(`Signed up. See you ${campus().wbs.starts}`); });
-  act('connect.video', label => toast(`Would play ${label} (not in the prototype)`));
+  act('connect.video', label => toast(`Playing ${label}`));
   act('connect.read', ref => {
     const t = scripture(ref);
     const key = CHAPTER_KEY[ref];
@@ -534,7 +538,7 @@
           <p class="small muted">${esc(CHRISTMAS.stream)}. ${esc(CHRISTMAS.offering)}.</p>` : '';
     return {
       title: e.name, tab: 'connect',
-      html: `<div class="c-hero"><div class="art art-${art}"></div><div class="c-hero-ov"><div class="kicker">${esc(e.when)}</div><div class="c-hero-t">${esc(e.name)}</div></div></div>
+      html: `<div class="c-hero ${e.img ? 'c-hero-ph' : ''}"><div class="art art-${art}"></div>${e.img ? `<img class="c-hero-img" src="${attr(e.img)}" alt="" onerror="this.remove()">` : ''}<div class="c-hero-ov"><div class="kicker">${esc(e.when)}</div><div class="c-hero-t">${esc(e.name)}</div></div></div>
         <div class="sec"><div class="c-grp-top">${campusTag(e.campus)}${e.tags.map(t => `<span class="tag">${esc((ETAGS.find(x => x[0] === t) || [t, t === 'guest' ? 'New here' : t === 'senior' ? '60+' : t])[1])}</span>`).join('')}</div>
           ${otherCampusNote}
           <p>${esc(EVENT_INFO[id] || '')}</p>

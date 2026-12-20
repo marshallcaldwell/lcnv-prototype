@@ -167,3 +167,18 @@
 .c-xtime.on b { color: var(--gold, var(--link)); }
 .c-xneed { border: 1.5px solid var(--gold, var(--link)); margin: 10px 0; }
 .c-xneed p { margin: 6px 0 0; }
+
+/* Event photos: thumbnail in the list, full-width photo on the event page */
+.c-ev-ph { width: 64px; height: 64px; border-radius: 6px; overflow: hidden; flex: none; background: var(--surface2); }
+.c-ev-ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.c-hero-ph { aspect-ratio: 16/10; }
+.c-hero-ph .c-hero-ov { background: linear-gradient(180deg, rgba(0,0,0,0) 35%, rgba(0,0,0,.85)); }
+.c-hero-ph .c-hero-t { text-shadow: 0 1px 10px rgba(0,0,0,.5); }
+
+/* Group photos: thumbnail in lists, banner on the group page */
+.c-grp-ph { flex-direction: row; align-items: flex-start; gap: 12px; }
+.c-grp-img { width: 64px; height: 64px; border-radius: 6px; overflow: hidden; flex: none; background: var(--surface2); }
+.c-grp-img img, .c-ghero img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.c-grp-body { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0; }
+.c-ghero { aspect-ratio: 16/9; overflow: hidden; background: var(--surface2); }
+.c-xmas .art-christmas { background-image: linear-gradient(90deg, rgba(0,0,0,.1), rgba(0,0,0,.7)), url(../media/ev-x2.jpg); }

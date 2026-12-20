@@ -260,3 +260,10 @@
 .h-ann-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .h-ann .h-ann-ov { background: linear-gradient(180deg, rgba(0,0,0,0) 30%, rgba(0,0,0,.55) 55%, rgba(0,0,0,.9)); }
 .h-ann-ov .h-ann-t, .h-ann-ov p { text-shadow: 0 1px 8px rgba(0,0,0,.5); }
+
+/* Christmas card on Home and the quote cards: a candlelight photo behind the card title; quote cards keep
+   the plain series colours so the words stay the focus. */
+.h-xart.art-christmas { background-image: linear-gradient(180deg, rgba(0,0,0,.05), rgba(0,0,0,.75)), url(../media/ev-x2.jpg); background-position: center 40%; }
+.h-xart.art-lights { background-image: linear-gradient(180deg, rgba(0,0,0,.05), rgba(0,0,0,.75)), url(../media/ev-x3.jpg); }
+.h-clip.art-christmas { background: linear-gradient(160deg, #5a1f1a, #2b0f0c 70%); }
+.h-nhead.art-christmas { background-image: linear-gradient(180deg, rgba(20,8,6,.55), rgba(20,8,6,.9)), url(../media/series.jpg); }

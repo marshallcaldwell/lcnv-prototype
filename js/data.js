@@ -254,19 +254,20 @@ const MINISTRIES = [
 ];
 
 // Events from lifechurchnv.com/life-events (Dec 2026). Campus null = both. Christmas service times are invented.
+// Event photos are the church's own, from lifechurchnv.com (Christmas, baptism, groups, teams and visit pages), saved in media/.
 const EVENTS = [
-  { id: 'x1', name: 'Christmas at LifeChurch', when: 'Wed, Dec 23 · 6:30 PM', campus: 'reno', tags: ['adult', 'family', 'guest', 'senior', 'youngadult', 'youth'], action: 'Save my seat', christmas: true },
-  { id: 'x2', name: 'Christmas at LifeChurch', when: 'Thu, Dec 24 · 3:00 or 4:30 PM', campus: null, tags: ['adult', 'family', 'guest', 'senior', 'youngadult', 'youth'], action: 'Save my seat', christmas: true },
-  { id: 'x3', name: 'Cocoa, Cookies, and Christmas Lights', when: 'Sun, Dec 20 · after the 10:45 service', campus: null, tags: ['family', 'youngadult', 'guest'], action: 'I\u2019m in' },
-  { id: 'x4', name: 'Family Prayer Room: Advent', when: 'Wed, Dec 23 · drop in 4:00\u20137:00 PM', campus: 'reno', tags: ['family', 'adult', 'senior'], action: 'Add to calendar' },
-  { id: 'e6', name: 'GriefShare 2027', when: 'Mondays from Jan 11', campus: 'reno', tags: ['adult', 'senior'], action: 'Sign up' },
-  { id: 'e7', name: 'DivorceCare 2027', when: 'Mondays from Jan 11', campus: 'sparks', tags: ['adult'], action: 'Sign up' },
-  { id: 'e3', name: 'Women\u2019s Winter Bible Study', when: 'Wednesdays · Jan 20 – Mar 10', campus: 'sparks', tags: ['adult', 'senior'], action: 'Open study', go: '/connect/womens' },
-  { id: 'e4', name: 'Women\u2019s Winter & Spring Bible Study', when: 'Tuesdays · from Jan 26', campus: 'reno', tags: ['adult', 'senior'], action: 'Open study', go: '/connect/womens' },
-  { id: 'e8', name: 'Starting Point', when: 'Sun, Jan 24 · 12:15 PM', campus: null, tags: ['guest', 'adult', 'youngadult'], action: 'Sign up' },
-  { id: 'e1', name: 'Baptism Information Class', when: 'Sun, Jan 31 · after each service', campus: null, tags: ['adult', 'family'], action: 'Sign up' },
-  { id: 'e5', name: 'Foundations of Baptism Family Class', when: 'Sun, Jan 31 · 12:15 PM', campus: null, tags: ['family'], action: 'Sign up' },
-  { id: 'e2', name: 'Baptisms Sunday', when: 'Sun, Feb 7 · both services', campus: null, tags: ['adult', 'family', 'youth'], action: 'Sign up' },
+  { id: 'x1', img: 'media/ev-x1.jpg', name: 'Christmas at LifeChurch', when: 'Wed, Dec 23 · 6:30 PM', campus: 'reno', tags: ['adult', 'family', 'guest', 'senior', 'youngadult', 'youth'], action: 'Save my seat', christmas: true },
+  { id: 'x2', img: 'media/ev-x2.jpg', name: 'Christmas at LifeChurch', when: 'Thu, Dec 24 · 3:00 or 4:30 PM', campus: null, tags: ['adult', 'family', 'guest', 'senior', 'youngadult', 'youth'], action: 'Save my seat', christmas: true },
+  { id: 'x3', img: 'media/ev-x3.jpg', name: 'Cocoa, Cookies, and Christmas Lights', when: 'Sun, Dec 20 · after the 10:45 service', campus: null, tags: ['family', 'youngadult', 'guest'], action: 'I\u2019m in' },
+  { id: 'x4', img: 'media/ev-x4.jpg', name: 'Family Prayer Room: Advent', when: 'Wed, Dec 23 · drop in 4:00\u20137:00 PM', campus: 'reno', tags: ['family', 'adult', 'senior'], action: 'Add to calendar' },
+  { id: 'e6', img: 'media/ev-e6.jpg', name: 'GriefShare 2027', when: 'Mondays from Jan 11', campus: 'reno', tags: ['adult', 'senior'], action: 'Sign up' },
+  { id: 'e7', img: 'media/ev-e7.jpg', name: 'DivorceCare 2027', when: 'Mondays from Jan 11', campus: 'sparks', tags: ['adult'], action: 'Sign up' },
+  { id: 'e3', img: 'media/ev-e3.jpg', name: 'Women\u2019s Winter Bible Study', when: 'Wednesdays · Jan 20 – Mar 10', campus: 'sparks', tags: ['adult', 'senior'], action: 'Open study', go: '/connect/womens' },
+  { id: 'e4', img: 'media/ev-e4.jpg', name: 'Women\u2019s Winter & Spring Bible Study', when: 'Tuesdays · from Jan 26', campus: 'reno', tags: ['adult', 'senior'], action: 'Open study', go: '/connect/womens' },
+  { id: 'e8', img: 'media/ev-e8.jpg', name: 'Starting Point', when: 'Sun, Jan 24 · 12:15 PM', campus: null, tags: ['guest', 'adult', 'youngadult'], action: 'Sign up' },
+  { id: 'e1', img: 'media/ev-e1.jpg', name: 'Baptism Information Class', when: 'Sun, Jan 31 · after each service', campus: null, tags: ['adult', 'family'], action: 'Sign up' },
+  { id: 'e5', img: 'media/ev-e5.jpg', name: 'Foundations of Baptism Family Class', when: 'Sun, Jan 31 · 12:15 PM', campus: null, tags: ['family'], action: 'Sign up' },
+  { id: 'e2', img: 'media/ev-e2.jpg', name: 'Baptisms Sunday', when: 'Sun, Feb 7 · both services', campus: null, tags: ['adult', 'family', 'youth'], action: 'Sign up' },
 ];
 
 // Photos are the church's own, from lifechurchnv.com (Christmas page, Give page and home page), saved in media/.
@@ -356,6 +357,91 @@ const SOCIAL = [
   { day: 'Fri', channel: 'Instagram', post: 'Merry Christmas from LifeChurch Reno & Sparks', status: 'Draft' },
 ];
 
+// Staff, from lifechurchnv.com/about-us/our-team (names, titles, teams and both photos are the church's own).
+// The site has no written bios, so each "about" line only describes the person's role; staff should replace
+// these with a few sentences in their own words. "ask" topics follow from the role. team: lead, reno, sparks, global.
+const STAFF = [
+  { id: 'dave-pretlove', name: 'Dave Pretlove', title: 'Lead Pastor', teams: ['lead'], campus: null, about: 'Dave is LifeChurch\u2019s Lead Pastor, serving both the Reno and Sparks campuses. You\u2019ll hear him teach on most Sundays.', ask: ['Following Jesus', 'Baptism', 'Starting Point'], speaker: 'Dave Pretlove' },
+  { id: 'jericho-toilolo', name: 'Jericho Toilolo', title: 'Sparks Location Pastor', teams: ['lead', 'sparks'], campus: 'sparks', about: 'Jericho leads the Sparks campus and its staff, and teaches on Sundays at both campuses.', ask: ['LifeChurch Sparks', 'Getting connected in Sparks'], speaker: 'Jericho Toilolo' },
+  { id: 'rob-hans', name: 'Rob Hans', title: 'Spiritual Formation & Connection Pastor', teams: ['lead'], campus: null, about: 'Rob oversees how people take their next steps at LifeChurch: Starting Point, Rooted, LifeGroups and classes.', ask: ['LifeGroups', 'Rooted', 'Starting Point'], go: '/connect/ministry/adults' },
+  { id: 'scott-rhoda', name: 'Scott Rhoda', title: 'Executive Pastor of Operations', teams: ['lead'], campus: null, about: 'Scott leads operations for both campuses: buildings, finance, safety and the teams that keep Sundays running.', ask: ['Facilities', 'Safety team'] },
+  { id: 'taylor-negrete', name: 'Taylor Negrete', title: 'Associate Pastor', teams: ['lead'], campus: null, about: 'Taylor serves on the lead team as an Associate Pastor.', ask: ['Prayer', 'Next steps'] },
+  { id: 'brett-long', name: 'Brett Long', title: 'Youth Pastor', teams: ['lead', 'reno'], campus: 'reno', about: 'Brett leads LCYouth for middle and high school students.', ask: ['LCYouth', 'Youth nights', 'Camps'], go: '/connect/ministry/youth' },
+  { id: 'lauren-meyer', name: 'Lauren Meyer', title: 'Elementary Ministries Director/Pastor', teams: ['lead', 'reno'], campus: 'reno', about: 'Lauren leads LCKids for elementary-age kids and the family ministry that helps parents carry Sunday home.', ask: ['LCKids', 'Surge', 'Family resources'], go: '/connect/ministry/kids' },
+  { id: 'cindy-hans', name: 'Cindy Hans', title: 'Executive Assistant', teams: ['lead'], campus: null, about: 'Cindy supports the lead team and is often the first person to answer when you contact the church office.', ask: ['Scheduling a meeting', 'Church office'] },
+  { id: 'michelle-fraunfelder', name: 'Michelle Fraunfelder', title: 'Reno Spiritual Formation & Connection', teams: ['reno'], campus: 'reno', about: 'Michelle helps people at Reno find a LifeGroup, a class or a team to serve on.', ask: ['LifeGroups at Reno', 'Women\u2019s Bible Study', 'Serving'], go: '/connect/groups' },
+  { id: 'lydia-long', name: 'Lydia Long', title: 'Youth Pastor', teams: ['reno'], campus: 'reno', about: 'Lydia serves on the LCYouth team at Reno.', ask: ['LCYouth', 'Girls\u2019 small groups'], go: '/connect/ministry/youth' },
+  { id: 'matt-sigrist', name: 'Matt Sigrist', title: 'Youth Ministry', teams: ['reno'], campus: 'reno', about: 'Matt serves on the LCYouth team at Reno.', ask: ['LCYouth', 'Youth nights'], go: '/connect/ministry/youth' },
+  { id: 'kristie-sump', name: 'Kristie Sump', title: 'Preschool Ministries', teams: ['reno'], campus: 'reno', about: 'Kristie leads the nursery and preschool rooms at Reno.', ask: ['Preschool check-in', 'Serving in LCKids'], go: '/connect/ministry/kids' },
+  { id: 'emma-menesini', name: 'Emma Menesini', title: 'Spiritual Formation & Connection', teams: ['sparks'], campus: 'sparks', about: 'Emma helps people at Sparks find a LifeGroup, a class or a team to serve on.', ask: ['LifeGroups at Sparks', 'Women\u2019s Bible Study', 'Serving'], go: '/connect/groups' },
+  { id: 'corinne-killgore', name: 'Corinne Killgore', title: 'Elementary Ministry', teams: ['sparks'], campus: 'sparks', about: 'Corinne leads LCKids for elementary-age kids at Sparks.', ask: ['LCKids at Sparks', 'Surge'], go: '/connect/ministry/kids' },
+  { id: 'jessica-simko', name: 'Jessica Simko', title: 'Preschool Ministry', teams: ['sparks'], campus: 'sparks', about: 'Jessica leads the nursery and preschool rooms at Sparks.', ask: ['Preschool check-in', 'Serving in LCKids'], go: '/connect/ministry/kids' },
+  { id: 'tom-chism', name: 'Tom Chism', title: 'Senior Associate Pastor, Care & Prayer', teams: ['global'], campus: null, about: 'Tom leads care and prayer for both campuses: hospital visits, GriefShare, DivorceCare and the prayer team.', ask: ['Prayer', 'GriefShare', 'Pastoral care'], speaker: 'Tom Chism', go: '/prayer' },
+  { id: 'nate-teel', name: 'Nate Teel', title: 'Worship Leader', teams: ['global'], campus: null, about: 'Nate leads worship on Sundays and plans the songs we sing, including the ones you request in the app.', ask: ['Song requests', 'Joining the worship team'], go: '/worship' },
+  { id: 'ashton-whitley', name: 'Ashton Whitley', title: 'NextGen Worship Director', teams: ['global'], campus: null, about: 'Ashton leads worship for kids and students, from LCKids to LCYouth.', ask: ['Student worship team', 'Surge worship'], go: '/worship' },
+  { id: 'kate-konarski', name: 'Kate Konarski', title: 'Communications Director', teams: ['global'], campus: null, about: 'Kate leads communications: the website, social media, the weekly email and this app.', ask: ['The app', 'Sharing your story'] },
+  { id: 'lisa-hedaria', name: 'Lisa Hedaria', title: 'Finance Manager', teams: ['global'], campus: null, about: 'Lisa manages LifeChurch\u2019s finances, including giving records and year-end statements.', ask: ['Giving statements', 'Recurring gifts'], go: '/give' },
+  { id: 'pam-hock', name: 'Pam Hock', title: 'Finance', teams: ['global'], campus: null, about: 'Pam serves on the finance team.', ask: ['Giving questions'] },
+  { id: 'erika-forgette', name: 'Erika Forgette', title: 'Finance', teams: ['global'], campus: null, about: 'Erika serves on the finance team.', ask: ['Giving questions'] },
+];
+const staffById = id => STAFF.find(p => p.id === id);
+const staffByName = name => STAFF.find(p => p.name === name);
+
+// Song requests and the Christmas Eve carol vote. Song titles and artists are real and public; vote counts,
+// requests, notes and set lists are invented. Sets only use songs in the church's CCLI-licensed catalog.
+const SONGS = [
+  { id: 'ocome', title: 'O Come, All Ye Faithful', by: 'Traditional carol', kind: 'carol' },
+  { id: 'oholy', title: 'O Holy Night', by: 'Adolphe Adam', kind: 'carol' },
+  { id: 'joy', title: 'Joy to the World', by: 'Isaac Watts', kind: 'carol' },
+  { id: 'hark', title: 'Hark! The Herald Angels Sing', by: 'Charles Wesley', kind: 'carol' },
+  { id: 'angels', title: 'Angels We Have Heard on High', by: 'Traditional carol', kind: 'carol' },
+  { id: 'gotell', title: 'Go Tell It on the Mountain', by: 'Traditional spiritual', kind: 'carol' },
+  { id: 'emmanuel', title: 'O Come, O Come, Emmanuel', by: 'Traditional carol', kind: 'carol' },
+  { id: 'silent', title: 'Silent Night', by: 'Franz Gruber', kind: 'carol' },
+  { id: 'lightworld', title: 'Light of the World', by: 'Lauren Daigle', kind: 'christmas' },
+  { id: 'kingofkings', title: 'King of Kings', by: 'Hillsong Worship', kind: 'worship' },
+  { id: 'goodness', title: 'Goodness of God', by: 'Bethel Music', kind: 'worship' },
+  { id: 'graves', title: 'Graves into Gardens', by: 'Elevation Worship', kind: 'worship' },
+  { id: 'buildmylife', title: 'Build My Life', by: 'Pat Barrett', kind: 'worship' },
+  { id: 'waymaker', title: 'Way Maker', by: 'Sinach', kind: 'worship' },
+  { id: 'beautiful', title: 'What a Beautiful Name', by: 'Hillsong Worship', kind: 'worship' },
+  { id: 'firm', title: 'Firm Foundation (He Won\u2019t)', by: 'Cody Carnes', kind: 'worship' },
+  { id: 'gratitude', title: 'Gratitude', by: 'Brandon Lake', kind: 'worship' },
+  { id: 'holyforever', title: 'Holy Forever', by: 'Chris Tomlin', kind: 'worship' },
+  { id: 'livinghope', title: 'Living Hope', by: 'Phil Wickham', kind: 'worship' },
+  { id: 'house', title: 'House of the Lord', by: 'Phil Wickham', kind: 'worship' },
+  { id: 'reasons', title: '10,000 Reasons (Bless the Lord)', by: 'Matt Redman', kind: 'worship' },
+  { id: 'itiswell', title: 'It Is Well', by: 'Kristene DiMarco', kind: 'worship' },
+  { id: 'promises', title: 'Promises', by: 'Maverick City Music', kind: 'worship' },
+  { id: 'samegod', title: 'Same God', by: 'Elevation Worship', kind: 'worship' },
+  { id: 'whoyousay', title: 'Who You Say I Am', by: 'Hillsong Worship', kind: 'worship' },
+  { id: 'chains', title: 'Amazing Grace (My Chains Are Gone)', by: 'Chris Tomlin', kind: 'worship' },
+];
+const SONG_VOTE = {
+  title: 'Pick the carols for Christmas Eve', picks: 3,
+  closes: 'Tue, Dec 22 at 12:00 PM', closesAt: [2026, 11, 22, 12, 0], endsAt: [2026, 11, 25, 0, 0],
+  shortlist: ['ocome', 'oholy', 'joy', 'hark', 'angels', 'gotell', 'emmanuel'],
+  base: { ocome: 412, oholy: 388, joy: 351, hark: 296, angels: 240, gotell: 188, emmanuel: 152 },
+  voters: 694,
+  // Every Christmas Eve service ends the same way: these two always close the set, after the three the church picks.
+  closers: ['lightworld', 'silent'],
+};
+// This Sunday's set (4th Sunday of Advent, "The Carol"). Request counts are how many people asked for each song.
+const SET_TODAY = [
+  { song: 'emmanuel', note: 'Opener' }, { song: 'kingofkings', requests: 34 }, { song: 'joy' },
+  { song: 'goodness', requests: 41, note: 'Requested by 41 people' }, { song: 'holyforever', note: 'Response after the message' },
+];
+// Requests from other members. Public ones show in the app with their note; private ones only reach the worship team.
+const SONG_REQUESTS = [
+  { id: 'r1', song: 'goodness', name: 'Kelly M.', campus: 'reno', note: 'Mom sang this in the hospital. First Christmas without her.', metoo: 41, time: '2h', planned: 'Today' },
+  { id: 'r2', song: 'graves', name: 'Marcus T.', campus: 'sparks', note: 'Nine months sober this week. This song got me through.', metoo: 63, time: '5h' },
+  { id: 'r3', song: 'oholy', name: 'Anonymous', campus: 'reno', note: 'Please do the big ending on Christmas Eve!', metoo: 27, time: '1d' },
+  { id: 'r4', song: 'house', name: 'The Rivera family', campus: 'sparks', note: 'Our kids dance to this in the car every Sunday.', metoo: 19, time: '1d' },
+  { id: 'r5', song: 'itiswell', name: 'Member, Reno', campus: 'reno', note: 'For my husband\u2019s memorial week in January, if you can.', private: true, time: '3h' },
+  { id: 'r6', song: 'firm', name: 'Member, Sparks', campus: 'sparks', note: 'Our small group has been praying through this one.', private: true, time: '2d' },
+];
+const SONG_SUNDAYS = ['Sun, Dec 27', 'Sun, Jan 3', 'Sun, Jan 10'];
+
 const FEATURES = [
   { id: 'checkin', name: 'Kids check-in', note: 'Check-in card, pickup pass', perCampus: true },
   { id: 'surge', name: 'Surge hub', note: 'Hub, nightly recaps, guest web page', perCampus: true },
@@ -364,4 +450,5 @@ const FEATURES = [
   { id: 'giving', name: 'Giving', note: 'Give tab and giving cards', perCampus: false },
   { id: 'streaks', name: 'Streaks and badges', note: 'Habit tracking on Home and More', perCampus: false },
   { id: 'wbs', name: 'Women\u2019s Bible Study', note: 'Study pages and reminders', perCampus: true },
+  { id: 'songs', name: 'Song requests', note: 'Carol vote, song requests, set lists', perCampus: true },
 ];

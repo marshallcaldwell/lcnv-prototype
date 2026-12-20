@@ -45,11 +45,15 @@ No build step, no libraries. Plain scripts loaded in order by `index.html`.
 | `css/app.css` | Design system: theme tokens, type, cards, buttons, lists, sheets, demo panel |
 | `media/hero-*.mp4`, `media/hero-*.jpg` | Home header loops (worship, arrive, kids, people), about 1 MB each, cut from the header film on lifechurchnv.com, with still frames |
 | `media/ann-*.jpg` | Announcement photos, the church's own from lifechurchnv.com (Christmas, Give and home pages), about 30–130 KB each |
+| `media/ev-*.jpg`, `min-*.jpg`, `grp-*.jpg`, other photos | Event, ministry, group, Surge, kids and impact photos, the church's own from lifechurchnv.com (Christmas, baptism, LC Adults, LC Students, LC Young Adults, LC Kids, Join a Team and Plan a Visit pages). `series.jpg` is the real "A Classic Christmas" series graphic. Every placeholder colour block (`.art-*` in `css/app.css`) now shows one of these |
+| `media/icon-*.png`, `manifest.json` | App icon from the church's leaf mark. On a phone, Share → Add to Home Screen opens the prototype full screen like an installed app |
 | `js/screens/home.js` | Home, inbox, Watch, join live, sermon notes, announcements, Hub, Sunday prayer, clip sharing |
 | `js/screens/kids.js` | Kids check-in and pickup pass, take-home recap, verse challenge, pre-register, Surge hub and guest page |
 | `js/screens/connect.js` | Connect, ministries, groups, Women's Bible Study, group guide, prayer wall, events, next steps, serve |
 | `js/screens/give.js` | Give, impact, recurring gifts, invite a friend, Plan your visit, More, settings, streaks |
 | `js/screens/staff.js` | Staff home and checklist, AI import review, prayer queue, feature controls, social calendar |
+| `js/screens/team.js`, `css/team.css` | Meet the staff (`/team`, `/team/:id`): the church's real staff from lifechurchnv.com/about-us/our-team, with both of their photos (`media/staff-*.jpg`), title, campus, "Ask me about" topics, a Message button, and their YouTube messages for those who preach. The site has no bios, so each "About" line only describes the role: **staff should replace these in their own words**. Ministry leader lists, the staff checklist owners and campus pastors now use and link to real staff |
+| `js/screens/worship.js`, `css/worship.css` | Song requests and the Christmas Eve carol vote (`/worship`): vote for up to 3 carols with live results, request a song with a "why" note (private or shared), say "Me too" to others' requests, see today's songs. Worship team view at `/staff/songs`: tally, Christmas Eve set, every request including private notes, and "Plan for a Sunday", which sends the member a notification. Home cards: `songSet`, `songVote`, `songResult`, `songEve`. Feature switch `songs` per campus. Song titles and artists are real; votes, requests and set lists are invented |
 
 Each `js/screens/*.js` has a matching `css/*.css`.
 
