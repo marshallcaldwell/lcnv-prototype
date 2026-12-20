@@ -1,0 +1,169 @@
+/* Connect area: classes prefixed c- */
+.c-head { padding-top: 16px; }
+.c-pad { padding: 16px; }
+.c-search { display: flex; align-items: center; gap: 8px; position: relative; margin-top: 4px; }
+.c-search .ic { position: absolute; left: 12px; color: var(--muted); }
+.c-search .input { padding-left: 40px; }
+
+/* My groups rows */
+.c-mine { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 14px; background: var(--surface); border-radius: 4px; margin-bottom: 8px; }
+
+/* Group card */
+.c-grp { display: flex; flex-direction: column; gap: 4px; width: 100%; padding: 12px 14px; background: var(--surface); border-radius: 4px; margin-bottom: 8px; border-left: 4px solid transparent; }
+.c-grp:hover { border-left-color: var(--accent); }
+.c-grp-top { display: flex; flex-wrap: wrap; gap: 5px; }
+.c-grp-n { font: 800 1em/1.2 Montserrat, sans-serif; text-transform: uppercase; letter-spacing: .02em; margin-top: 2px; }
+.c-grp-s { font-size: .82em; color: var(--muted); line-height: 1.35; }
+.c-gtitle { margin-top: 10px; }
+
+/* Event row */
+.c-ev { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 14px; background: var(--surface); border-radius: 4px; margin-bottom: 8px; }
+.c-ev-d { width: 40px; height: 40px; display: grid; place-items: center; background: var(--surface2); color: var(--link); border-radius: 2px; flex: none; }
+.c-ev-tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.c-ev-n { font-weight: 700; }
+.c-ev-w { font-size: .82em; color: var(--muted); }
+.c-ev-tags { display: flex; gap: 5px; flex-wrap: wrap; }
+
+.c-team p { margin-bottom: 4px; }
+
+/* Ministries list */
+.c-minc { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px; background: var(--surface); border-radius: 4px; margin-bottom: 10px; }
+.c-minc-art { position: relative; width: 72px; height: 72px; flex: none; overflow: hidden; border-radius: 2px; background: #222; display: grid; place-items: center; color: #fff; }
+.c-minc-art img, .c-minc-art .art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .7; }
+.c-minc-art .ic { position: relative; width: 26px; height: 26px; color: var(--lime); }
+.c-minc-tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.c-minc-n { font: 800 1em Montserrat, sans-serif; text-transform: uppercase; }
+.c-minc-b { font-size: .8em; line-height: 1.35; }
+
+/* Photo header */
+.c-hero { position: relative; aspect-ratio: 2/1; overflow: hidden; background: #222; color: #fff; }
+.c-hero img, .c-hero .art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.c-hero-ov { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 16px; background: linear-gradient(180deg, rgba(0,0,0,0) 25%, rgba(0,0,0,.88)); }
+.c-hero .kicker { color: var(--lime); }
+.c-hero-t { font: 800 1.6em/1.05 Montserrat, sans-serif; text-transform: uppercase; }
+.c-hero-b { font-size: .88em; opacity: .9; margin-top: 4px; line-height: 1.35; }
+
+.c-follow { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.c-follow > span { display: flex; flex-direction: column; gap: 2px; }
+.c-offline { display: flex; gap: 8px; align-items: flex-start; }
+.c-offline .ic { color: var(--link); }
+.c-note { margin-top: 10px; display: flex; gap: 6px; align-items: center; }
+.c-note .ic { width: 16px; height: 16px; }
+.c-also { display: flex; gap: 6px; align-items: center; margin: 10px 0 12px; }
+.c-also .ic { width: 16px; height: 16px; color: var(--link); }
+
+/* Filters */
+.c-fl { font: 700 .7em Montserrat, sans-serif; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin: 10px 0 6px; }
+.c-fl:first-child { margin-top: 0; }
+.c-row { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+.c-row .chip { flex: none; }
+
+/* Joined / pending */
+.c-joined { display: flex; align-items: center; gap: 8px; padding: 12px; margin-bottom: 10px; border: 1px solid var(--link); color: var(--link); border-radius: 2px; font-weight: 700; font-size: .9em; }
+
+/* Chat */
+.c-chat { background: var(--surface); border-radius: 4px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.c-msg { display: flex; flex-direction: column; max-width: 85%; padding: 8px 10px; background: var(--surface2); border-radius: 10px 10px 10px 2px; }
+.c-msg.me { align-self: flex-end; background: var(--accent); color: var(--on-accent); border-radius: 10px 10px 2px 10px; }
+.c-msg-who { font-size: .72em; font-weight: 700; opacity: .75; }
+.c-msg-t { font-size: .9em; line-height: 1.35; }
+.c-chat-in { display: flex; gap: 8px; margin-top: 4px; }
+.c-chat-in .input { flex: 1; min-width: 0; }
+.c-locked .c-msg { filter: blur(.4px); opacity: .7; }
+
+/* Bible bits */
+.c-passage { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 50px; padding: 10px 14px; margin: 10px 0; background: var(--surface); border-radius: 4px; font-weight: 700; color: var(--link); }
+.c-passage span { flex: 1; }
+.c-verse { margin: 0; padding: 12px 14px; border-left: 4px solid var(--accent); background: var(--surface); border-radius: 2px; }
+.c-verse p { font-style: italic; margin-bottom: 6px; }
+.c-verse cite { font: 700 .72em Montserrat, sans-serif; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-style: normal; }
+.c-scripture { font-size: 1.05em; line-height: 1.6; }
+.c-plan { list-style: none; margin: 0; padding: 0; background: var(--surface); border-radius: 4px; }
+.c-plan li { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 11px 14px; border-bottom: 1px solid var(--line); font-size: .92em; }
+.c-plan li:last-child { border-bottom: 0; }
+.c-plan li.today { font-weight: 700; box-shadow: inset 4px 0 0 var(--accent); }
+.c-qs { margin: 0; padding-left: 1.3em; }
+.c-qs li { padding: 6px 0; line-height: 1.45; }
+.c-video { position: relative; display: block; width: 100%; aspect-ratio: 16/9; overflow: hidden; border-radius: 4px; color: #fff; }
+.c-video .art { position: absolute; inset: 0; }
+.c-play { position: absolute; inset: 0; display: grid; place-items: center; }
+.c-play .ic { width: 56px; height: 56px; color: var(--lime); stroke-width: 1.4; }
+.c-video-t { position: absolute; left: 12px; bottom: 10px; font: 800 .8em Montserrat, sans-serif; text-transform: uppercase; }
+.c-leader { border: 1px dashed var(--link); }
+.c-details { border: 1px dashed var(--line); border-radius: 4px; padding: 10px 14px; }
+.c-details summary { cursor: pointer; font: 800 .75em Montserrat, sans-serif; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); min-height: 28px; display: flex; align-items: center; }
+.c-details p { margin: 8px 0 0; }
+
+/* Prayer wall */
+.c-pr { background: var(--surface); border-radius: 4px; padding: 12px 14px; margin-bottom: 10px; }
+.c-pr p { margin: 6px 0 8px; }
+.c-pr-h { display: flex; align-items: center; gap: 8px; }
+.c-pr-h .muted { margin-left: auto; }
+.c-pr-f { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.c-pr.praise { background: transparent; border: 1.5px solid var(--link); }
+.c-pr.mine { box-shadow: inset 4px 0 0 var(--muted); }
+.c-pray { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 6px 12px; border: 1.5px solid var(--line); border-radius: 999px; font-size: .82em; font-weight: 700; }
+.c-pray .ic { width: 16px; height: 16px; }
+.c-pray.on { border-color: var(--link); color: var(--link); }
+
+.c-acts { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+
+/* Next steps */
+.c-steps { list-style: none; margin: 0; padding: 0; position: relative; }
+.c-step { display: flex; gap: 12px; position: relative; padding-bottom: 18px; }
+.c-step:not(:last-child)::before { content: ""; position: absolute; left: 15px; top: 32px; bottom: 0; width: 2px; background: var(--line); }
+.c-step.done:not(:last-child)::before { background: var(--accent); }
+.c-step-dot { flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; border: 2px solid var(--line); font: 800 .85em Montserrat, sans-serif; background: var(--bg); position: relative; }
+.c-step.done .c-step-dot { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.c-step.cur .c-step-dot, .c-step.pending .c-step-dot { border-color: var(--link); color: var(--link); }
+.c-step-dot .ic { width: 16px; height: 16px; stroke-width: 2.6; }
+.c-step-tx { flex: 1; min-width: 0; padding-top: 4px; }
+.c-step-n { font: 800 .95em Montserrat, sans-serif; text-transform: uppercase; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-bottom: 4px; }
+.c-step.done .c-step-n { color: var(--muted); }
+
+/* Serve */
+.c-need { background: var(--surface); border-radius: 4px; padding: 12px 14px; margin-bottom: 8px; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.c-need.urgent { box-shadow: inset 4px 0 0 var(--accent); }
+.c-need-h { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+.c-need-r { font-weight: 700; }
+.c-need .btn { margin-top: 6px; }
+.c-urgent { display: inline-flex; align-items: center; gap: 4px; font: 800 .66em Montserrat, sans-serif; text-transform: uppercase; letter-spacing: .08em; color: var(--link); }
+.c-urgent .ic { width: 14px; height: 14px; }
+.c-pend { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; font-size: .82em; font-weight: 700; color: var(--link); }
+.c-pend .ic { width: 16px; height: 16px; }
+
+.c-off { padding-top: 50px; }
+.c-off > .ic { width: 36px; height: 36px; color: var(--link); margin-bottom: 8px; }
+
+/* Christmas week. Gold comes from the Christmas look (--gold); other looks fall back to the link color. */
+.c-gold { color: var(--gold, var(--link)); display: flex; align-items: center; gap: 6px; }
+.c-gold .ic { width: 1em; height: 1em; }
+.c-xmas { position: relative; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 96px; padding: 14px; overflow: hidden; border-radius: 4px; color: #fff; text-align: left; }
+.c-xmas .art { position: absolute; inset: 0; }
+.c-xmas::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.55), rgba(0,0,0,.1)); }
+.c-xmas > *:not(.art) { position: relative; z-index: 1; }
+.c-xmas-tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.c-xmas .kicker { color: #f2c86b; }
+.c-xmas-t { font: 800 1.15em/1.1 Montserrat, sans-serif; text-transform: uppercase; }
+.c-xmas-b { font-size: .85em; opacity: .9; }
+.c-ev-xmas { box-shadow: inset 4px 0 0 var(--gold, var(--link)); }
+.c-ev-xmas .c-ev-d { color: var(--gold, var(--link)); }
+.c-back { display: flex; gap: 6px; align-items: center; margin: 0 0 10px; }
+.c-back .ic { width: 16px; height: 16px; flex: none; color: var(--gold, var(--link)); }
+.c-break { border: 1.5px solid var(--gold, var(--link)); }
+.c-break .kicker { color: var(--gold, var(--link)); display: flex; align-items: center; gap: 6px; }
+.c-break .kicker .ic { width: 14px; height: 14px; }
+.c-break-t { font-weight: 700; font-size: 1.02em; margin: 6px 0 0; line-height: 1.4; }
+.c-care { border-left: 4px solid var(--gold, var(--link)); }
+.c-care p { margin: 6px 0 4px; }
+.c-starts { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; margin-bottom: 10px; background: var(--surface); border-left: 4px solid var(--accent); border-radius: 2px; }
+.c-starts-d { font: 800 1.4em/1.1 Montserrat, sans-serif; text-transform: uppercase; }
+.c-gnote { display: flex; gap: 8px; align-items: flex-start; margin-top: 10px; border: 1px solid var(--gold, var(--link)); }
+.c-gnote .ic { width: 18px; height: 18px; flex: none; color: var(--gold, var(--link)); margin-top: 1px; }
+.c-gnote p { margin: 0; }
+.c-xtimes { background: var(--surface); border-radius: 4px; padding: 10px 14px; margin: 10px 0; }
+.c-xtime { display: flex; justify-content: space-between; padding: 7px 0; border-top: 1px solid var(--line); font-size: .92em; color: var(--muted); }
+.c-xtime.on { color: var(--text); }
+.c-xtime.on b { color: var(--gold, var(--link)); }
+.c-xneed { border: 1.5px solid var(--gold, var(--link)); margin: 10px 0; }
+.c-xneed p { margin: 6px 0 0; }

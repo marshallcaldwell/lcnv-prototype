@@ -1,0 +1,118 @@
+/* Kids and Surge (k-) */
+.k-mt { margin-top: 14px; }
+.k-mt0 { margin: 10px 0 0; }
+.k-mb { margin-bottom: 14px; }
+.k-m0 { margin: 0; }
+.k-inl { width: 1.05em; height: 1.05em; vertical-align: -.18em; margin-right: 5px; }
+.k-note { display: block; margin: 12px 0; line-height: 1.45; }
+.k-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.k-a { color: var(--link); font-weight: 700; text-decoration: underline; cursor: pointer; }
+
+/* Feature off */
+.k-off { display: flex; gap: 12px; align-items: flex-start; }
+.k-off > .ic { color: var(--link); width: 1.5em; height: 1.5em; }
+
+/* Kid picker */
+.k-kids { display: flex; flex-direction: column; gap: 8px; }
+.k-kid { display: flex; align-items: flex-start; gap: 12px; width: 100%; padding: 14px; background: var(--surface); border: 1.5px solid transparent; border-radius: 4px; }
+.k-kid.on { border-color: var(--accent); }
+.k-kid-in { opacity: .85; }
+.k-box { flex: none; width: 1.6em; height: 1.6em; border: 2px solid var(--line); border-radius: 3px; display: grid; place-items: center; margin-top: 2px; }
+.k-box.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.k-box .ic { width: 1.1em; height: 1.1em; stroke-width: 2.6; }
+.k-allergy { display: block; margin-top: 4px; font-size: .78em; font-weight: 650; color: var(--text); }
+.k-allergy .ic { color: var(--link); }
+
+/* Pickup pass */
+.k-pass { text-align: center; padding: 18px 14px; background: var(--surface); border-radius: 4px; border-top: 4px solid var(--accent); }
+.k-qr { display: inline-block; padding: 10px; background: #fff; border-radius: 4px; line-height: 0; margin: 8px 0; }
+.k-scan { margin: 4px 0 12px; }
+.k-codel { font: 700 .72em Montserrat, sans-serif; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); }
+.k-code { font: 900 3.2em/1 Montserrat, sans-serif; letter-spacing: .18em; margin-top: 4px; padding-left: .18em; }
+.k-out { padding-top: 40px; }
+.k-tick { width: 3.6em; height: 3.6em; margin: 0 auto 14px; border-radius: 50%; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; }
+.k-tick .ic { width: 1.9em; height: 1.9em; stroke-width: 2.6; }
+.k-tick-off { background: var(--surface2); color: var(--muted); }
+
+/* Push banner */
+.k-push { position: absolute; top: 52px; left: 10px; right: 10px; z-index: 40; padding: 12px 14px; background: var(--surface); color: var(--text); border-radius: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.45); border: 1px solid var(--line); transform: translateY(-140%); opacity: 0; transition: .3s; cursor: pointer; }
+.k-push.show { transform: none; opacity: 1; }
+.k-push-app { display: flex; align-items: center; gap: 6px; font-size: .72em; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; font-weight: 700; }
+.k-push-app .ic { width: 1.2em; height: 1.2em; color: var(--link); }
+.k-push-t { font-weight: 750; margin-top: 4px; font-size: .95em; }
+.k-push-s { font-size: .82em; color: var(--muted); margin-top: 2px; }
+
+/* Recap cards */
+.k-hero { padding-bottom: 4px; }
+.k-recap { padding: 16px; }
+.k-recap-h { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; margin-bottom: 10px; }
+.k-av { flex: none; width: 2.2em; height: 2.2em; border-radius: 50%; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; font: 800 .95em Montserrat, sans-serif; }
+.k-lbl { display: block; font: 700 .68em Montserrat, sans-serif; text-transform: uppercase; letter-spacing: .1em; color: var(--link); margin-bottom: 3px; }
+.k-big { font-weight: 750; font-size: 1.05em; margin: 10px 0; line-height: 1.35; }
+.k-verse { font-style: italic; line-height: 1.45; margin: 10px 0; padding-left: 10px; border-left: 3px solid var(--accent); }
+.k-verse .k-lbl { font-style: normal; }
+.k-ul { margin: 0 0 10px; padding-left: 1.2em; line-height: 1.45; }
+.k-ul li + li { margin-top: 4px; }
+.k-q { background: var(--surface2); border-radius: 4px; padding: 10px 12px; line-height: 1.4; }
+.k-songs { list-style: none; margin: 0 0 10px; padding: 0; }
+.k-songs li { padding: 6px 0; border-bottom: 1px solid var(--line); }
+.k-songs li:last-child { border-bottom: 0; }
+.k-songs .ic { color: var(--link); }
+.k-music { display: flex; flex-wrap: wrap; gap: 6px; }
+.k-music .btn { flex: 1 1 auto; }
+
+/* Verse challenge */
+.k-dots { display: flex; gap: 6px; margin: 12px 0; }
+.k-dot { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 0 6px; border-radius: 4px; background: var(--surface2); font: 800 .9em Montserrat, sans-serif; text-align: center; color: var(--text); }
+.k-dot span { font: 600 .68em system-ui, sans-serif; color: var(--muted); }
+.k-dot .ic { width: 1.2em; height: 1.2em; stroke-width: 2.6; }
+.k-dot.on { background: var(--accent); color: var(--on-accent); }
+.k-dot.on span { color: var(--on-accent); }
+.k-dot.today { box-shadow: inset 0 0 0 2px var(--accent); }
+.k-dot:disabled { opacity: .45; cursor: default; }
+.k-dot.sm { flex: none; width: 2.1em; height: 2.1em; padding: 0; justify-content: center; border-radius: 50%; font-size: .8em; }
+.k-badge { display: flex; gap: 10px; align-items: center; padding: 12px; border-radius: 4px; background: var(--surface2); border: 1.5px solid var(--accent); }
+.k-badge > .ic { width: 2em; height: 2em; color: var(--link); fill: currentColor; }
+.k-vrow { display: flex; align-items: center; gap: 6px; margin-bottom: 10px; }
+.k-vname { flex: 1; font-weight: 700; }
+.k-video { position: relative; display: block; width: 100%; aspect-ratio: 16/9; border-radius: 4px; overflow: hidden; color: #fff; }
+.k-video .art { position: absolute; inset: 0; }
+.k-play { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -60%); width: 3.2em; height: 3.2em; border-radius: 50%; background: rgba(0,0,0,.45); display: grid; place-items: center; }
+.k-play .ic { width: 2.2em; height: 2.2em; color: #fff; }
+.k-vt { position: absolute; left: 12px; right: 12px; bottom: 10px; display: flex; flex-direction: column; gap: 2px; text-align: left; }
+.k-secret { display: flex; justify-content: space-between; align-items: center; }
+.k-secret > .ic { width: 2em; height: 2em; color: var(--link); }
+.k-word { font: 900 1.6em Montserrat, sans-serif; letter-spacing: .2em; }
+.k-ol { list-style: none; margin: 0; padding: 0; }
+.k-ol .li { display: list-item; list-style: decimal inside; min-height: 0; padding: 12px 14px; line-height: 1.4; }
+
+/* Pre-register */
+.k-fs { border: 1px solid var(--line); border-radius: 4px; padding: 10px 12px 4px; margin: 0 0 12px; }
+.k-fs legend { padding: 0 6px; }
+
+/* Surge */
+.k-shero { position: relative; min-height: 13em; color: #fff; display: flex; align-items: flex-end; }
+.k-shero .art { position: absolute; inset: 0; }
+.k-shero-ov { position: relative; width: 100%; padding: 16px; background: linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.8)); padding-top: 50px; }
+.k-shero .kicker { color: var(--lime); }
+.k-count { display: flex; align-items: center; gap: 14px; padding: 14px; background: var(--surface); border-radius: 4px; margin-bottom: 6px; }
+.k-count-n { font: 900 2.6em/1 Montserrat, sans-serif; color: var(--link); }
+.k-locked { opacity: .6; }
+.k-surge-card { border-top: 4px solid var(--accent); }
+.k-whero { position: relative; overflow: hidden; padding: 0; }
+.k-whero .art { position: absolute; inset: 0; opacity: .55; }
+.k-whero-in { position: relative; padding: 22px 16px; }
+.k-whero .logo { height: 20px; }
+
+/* Christmas week */
+.k-xmas { border-left: 3px solid var(--gold, var(--accent)); line-height: 1.45; margin: 12px 0; }
+.k-xmas .k-inl { color: var(--gold, var(--link)); fill: currentColor; }
+.k-eve { padding: 16px; }
+.k-eve .kicker { color: var(--gold, var(--link)); }
+.k-eve .h3 { margin: 4px 0 8px; }
+.k-xline { margin: 8px 0 0; line-height: 1.4; }
+.k-xline .k-inl { color: var(--gold, var(--link)); fill: currentColor; }
+.k-kid-fam { opacity: .8; border-style: dashed; border-color: var(--line); cursor: default; }
+.k-box-fam { border-style: dashed; color: var(--muted); }
+.k-box-fam .ic { stroke-width: 2; }
+.k-dot-x:not(.on) > .ic { color: var(--gold, var(--link)); width: 1.05em; height: 1.05em; stroke-width: 2.2; }

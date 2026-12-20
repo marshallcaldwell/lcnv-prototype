@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>LifeChurch NV app · prototype</title>
+  <meta name="theme-color" content="#000000">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/app.css?v=4">
+  <link rel="stylesheet" href="css/home.css?v=4">
+  <link rel="stylesheet" href="css/kids.css?v=4">
+  <link rel="stylesheet" href="css/connect.css?v=4">
+  <link rel="stylesheet" href="css/give.css?v=4">
+  <link rel="stylesheet" href="css/staff.css?v=4">
+</head>
+<body>
+  <div class="stage">
+    <aside class="demo" id="demo" aria-label="Demo controls"></aside>
+    <div class="phone-wrap">
+      <div class="phone" id="phone">
+        <div class="statusbar"><span id="clock">8:41</span><span class="sb-icons">●●● ▮</span></div>
+        <div class="app" id="app"></div>
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+        <div class="sheet-bg" id="sheetBg"></div>
+        <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
+      </div>
+    </div>
+    <button class="demo-fab" id="demoFab" aria-label="Open demo controls">Demo</button>
+  </div>
+
+  <script src="js/data.js?v=4"></script>
+  <script src="js/core.js?v=4"></script>
+  <script src="js/screens/home.js?v=4"></script>
+  <script src="js/screens/kids.js?v=4"></script>
+  <script src="js/screens/connect.js?v=4"></script>
+  <script src="js/screens/give.js?v=4"></script>
+  <script src="js/screens/staff.js?v=4"></script>
+  <script>boot();</script>
+</body>
+</html>
