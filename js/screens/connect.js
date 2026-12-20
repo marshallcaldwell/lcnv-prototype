@@ -565,13 +565,13 @@
   // What we know about each person (sample defaults per persona; the person can change them under "About you").
   // A real app would fill these from the church database (Starting Point attendance, baptism records, serving rosters).
   const ME_DEFAULT = {
-    guest: { sp: false, baptized: false, rooted: false, kids: false, womens: false, serving: false },
-    youngadult: { sp: true, baptized: false, rooted: true, kids: false, womens: false, serving: false },
-    parent: { sp: true, baptized: true, rooted: false, kids: true, womens: true, serving: false },
-    older: { sp: true, baptized: true, rooted: true, kids: false, womens: true, serving: true },
-    staff: { sp: true, baptized: true, rooted: true, kids: false, womens: false, serving: true },
+    guest: { sp: false, baptized: false, rooted: false, kids: false, woman: false, serving: false },
+    youngadult: { sp: true, baptized: false, rooted: true, kids: false, woman: false, serving: false },
+    parent: { sp: true, baptized: true, rooted: false, kids: true, woman: true, serving: false },
+    older: { sp: true, baptized: true, rooted: true, kids: false, woman: true, serving: true },
+    staff: { sp: true, baptized: true, rooted: true, kids: false, woman: false, serving: true },
   };
-  const FACTS = [['sp', 'I\u2019ve been to Starting Point'], ['baptized', 'I\u2019ve been baptized'], ['rooted', 'I\u2019ve done Rooted'], ['serving', 'I serve on a team'], ['kids', 'I have kids at home'], ['womens', 'Show me women\u2019s ministries']];
+  const FACTS = [['sp', 'I\u2019ve been to Starting Point'], ['baptized', 'I\u2019ve been baptized'], ['rooted', 'I\u2019ve done Rooted'], ['serving', 'I serve on a team'], ['kids', 'I have kids at home']];
   const me = () => Object.assign({}, ME_DEFAULT[S.persona] || ME_DEFAULT.guest, (S.me || {})[S.persona]);
   const setMe = patch => set({ me: Object.assign({}, S.me, { [S.persona]: Object.assign({}, (S.me || {})[S.persona], patch) }) });
   const rsvpd = id => (S.rsvps || []).includes(id);
@@ -604,11 +604,11 @@
       kid && { id: 'kidbap', title: `Is ${kid.first} asking about baptism?`, when: fam.when, img: fam.img,
         why: `For parents of kids ${kid.first}\u2019s age.`, body: 'Foundations of Baptism: a family class on what baptism means and how to talk about it at home.',
         done: false, optional: true, signed: rsvpd('e5'), cta: ['Sign up', 'connect.rsvp', 'e5'], go: '/connect/event/e5' },
-      m.womens && feature('wbs') && c.wbs && { id: 'wbs', title: 'Women\u2019s Bible Study', when: `Starts ${c.wbs.starts}`, img: 'media/min-womens.jpg',
-        why: `${c.wbs.times} at ${c.name}.`, body: 'Study a book of the Bible together at a table of women who\u2019ll pray for you all season.', care: { kids: 'Free childcare at the morning group', food: 'Coffee and snacks' },
+      m.woman && feature('wbs') && c.wbs && { id: 'wbs', title: 'Women\u2019s Bible Study', when: `Starts ${c.wbs.starts}`, img: 'media/min-womens.jpg',
+        why: `For women · ${c.wbs.times} at ${c.name}.`, body: 'Study a book of the Bible together at a table of women who\u2019ll pray for you all season.', care: { kids: 'Free childcare at the morning group', food: 'Coffee and snacks' },
         done: false, signed: !!(S.connectWbs || {})[S.campus], cta: ['Sign me up', 'connect.wbsSignup', ''], go: '/connect/womens' },
-      m.womens && m.kids && mo && { id: 'moms', title: 'Moms Connect', when: `${mo.when} · starts ${mo.starts}`, img: 'media/ev-e5.jpg',
-        why: 'For moms with kids at home.', body: `Coffee, a short talk and real friendships with other moms. ${mo.where}.`, care: { kids: 'Free childcare, newborn to 5th grade', food: 'Breakfast provided' },
+      m.woman && m.kids && mo && { id: 'moms', title: 'Moms Connect', when: `${mo.when} · starts ${mo.starts}`, img: 'media/ev-e5.jpg',
+        why: 'For women: moms with kids at home.', body: `Coffee, a short talk and real friendships with other moms. ${mo.where}.`, care: { kids: 'Free childcare, newborn to 5th grade', food: 'Breakfast provided' },
         done: false, signed: !!(S.moms || {})[S.campus], cta: ['Count me in', 'next.moms', ''] },
       { id: 'group', title: 'Join a LifeGroup', when: g ? `${g.name} · ${g.day}s ${g.time}` : '', img: null,
         why: g ? (m.kids ? 'This one has childcare.' : S.persona === 'youngadult' ? 'Other young adults near you.' : S.persona === 'older' ? 'Meets in the daytime.' : 'A good first group near you.') : '',
@@ -652,10 +652,11 @@
           ${m.kids && withCare ? `<div class="n-carenote">${icon('kids')}<span><b>${withCare} of these take care of the kids for you.</b> Free childcare from background-checked volunteers, and food, so you can just come.</span></div>` : ''}<p class="small muted">Based on what you\u2019ve told us${done.length ? ` and the ${done.length} step${done.length > 1 ? 's' : ''} you\u2019ve already taken` : ''}. Change it any time under \u201cAbout you\u201d.</p></div>
         <div class="sec n-list">${todo.map(card).join('') || `<div class="card">${icon('check')} Nice. Ask a pastor what\u2019s next, or help someone else take their first step.</div>`}</div>
         ${done.length ? section('Done', `<div class="list">${done.map(s => row({ icon: 'check', title: s.title, sub: 'Done', right: s.fact ? `<button class="more" data-act="next.undo" data-arg="${s.fact}">Undo</button>` : '' })).join('')}</div>`) : ''}
-        ${section('About you', `<p class="small muted">We use these to pick your steps. Only you and church staff can see them.</p><div class="list">${FACTS.map(([k, l]) => `<div class="li"><span class="li-tx"><span class="li-t">${esc(l)}</span></span>${toggle(!!m[k], 'next.fact', k, l)}</div>`).join('')}</div>`)}`,
+        ${section('About you', `<p class="small muted">We use these to pick your steps. Only you and church staff can see them.</p><div class="n-sex"><span class="li-t">I\u2019m a</span><div class="chips">${[[true, 'Woman'], [false, 'Man']].map(([v, l]) => `<button class="chip ${m.woman === v ? 'on' : ''}" data-act="next.woman" data-arg="${v ? 1 : 0}" aria-pressed="${m.woman === v}">${l}</button>`).join('')}</div><p class="tiny muted">From your profile. Women\u2019s Bible Study and Moms Connect are for women, so they only show for women.</p></div><div class="list">${FACTS.map(([k, l]) => `<div class="li"><span class="li-tx"><span class="li-t">${esc(l)}</span></span>${toggle(!!m[k], 'next.fact', k, l)}</div>`).join('')}</div>`)}`,
     };
   });
   act('next.did', k => { setMe({ [k]: true }); toast('Nice. We\u2019ve moved it to Done.'); });
+  act('next.woman', v => setMe({ woman: v === '1' }));
   act('next.undo', k => setMe({ [k]: false }));
   act('next.fact', k => setMe({ [k]: !me()[k] }));
   act('next.moms', () => { set({ moms: Object.assign({}, S.moms, { [S.campus]: true }) }); toast(`You\u2019re in. See you ${MOMS[S.campus].starts}`); });

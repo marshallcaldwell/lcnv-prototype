@@ -203,3 +203,4 @@
 .n-care-food::before { content: "·"; margin-right: 10px; opacity: .6; }
 .n-carenote { display: flex; gap: 10px; align-items: flex-start; margin: 10px 0; padding: 10px 12px; border: 1px solid var(--lime); border-radius: 8px; font-size: .88em; }
 .n-carenote .ic { width: 20px; height: 20px; color: var(--lime); flex: none; margin-top: 2px; }
+.n-sex { padding: 4px 0 12px; } .n-sex .chips { margin: 6px 0; }
