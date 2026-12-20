@@ -595,7 +595,7 @@
     return [
       { id: 'sp', fact: 'sp', title: 'Come to Starting Point', when: sp.when, img: sp.img,
         why: S.persona === 'guest' ? 'New to LifeChurch? This is the best place to start.' : 'You haven\u2019t been to Starting Point yet.',
-        body: 'Lunch with our pastors: the LifeChurch story, what we believe and how to find your place here.',
+        body: 'Lunch with our pastors: the LifeChurch story, what we believe and how to find your place here.', care: { kids: 'Free childcare', food: 'Lunch provided' },
         done: m.sp, signed: rsvpd('e8'), cta: ['Save my seat', 'connect.rsvp', 'e8'], go: '/connect/event/e8' },
       { id: 'baptism', fact: 'baptized', title: 'Get baptized', when: bap.when, img: bap.img,
         why: S.persona === 'guest' ? 'Whenever you\u2019re ready, baptism is how you go public with your faith.' : 'You haven\u2019t been baptized at LifeChurch yet.',
@@ -605,14 +605,14 @@
         why: `For parents of kids ${kid.first}\u2019s age.`, body: 'Foundations of Baptism: a family class on what baptism means and how to talk about it at home.',
         done: false, optional: true, signed: rsvpd('e5'), cta: ['Sign up', 'connect.rsvp', 'e5'], go: '/connect/event/e5' },
       m.womens && feature('wbs') && c.wbs && { id: 'wbs', title: 'Women\u2019s Bible Study', when: `Starts ${c.wbs.starts}`, img: 'media/min-womens.jpg',
-        why: `${c.wbs.times} at ${c.name}.`, body: 'Study a book of the Bible together at a table of women who\u2019ll pray for you all season.',
+        why: `${c.wbs.times} at ${c.name}.`, body: 'Study a book of the Bible together at a table of women who\u2019ll pray for you all season.', care: { kids: 'Free childcare at the morning group', food: 'Coffee and snacks' },
         done: false, signed: !!(S.connectWbs || {})[S.campus], cta: ['Sign me up', 'connect.wbsSignup', ''], go: '/connect/womens' },
       m.womens && m.kids && mo && { id: 'moms', title: 'Moms Connect', when: `${mo.when} · starts ${mo.starts}`, img: 'media/ev-e5.jpg',
-        why: 'For moms with kids at home.', body: `Coffee, a short talk and real friendships with other moms. ${mo.where}. Childcare provided for kids up to 5th grade.`,
+        why: 'For moms with kids at home.', body: `Coffee, a short talk and real friendships with other moms. ${mo.where}.`, care: { kids: 'Free childcare, newborn to 5th grade', food: 'Breakfast provided' },
         done: false, signed: !!(S.moms || {})[S.campus], cta: ['Count me in', 'next.moms', ''] },
       { id: 'group', title: 'Join a LifeGroup', when: g ? `${g.name} · ${g.day}s ${g.time}` : '', img: null,
         why: g ? (m.kids ? 'This one has childcare.' : S.persona === 'youngadult' ? 'Other young adults near you.' : S.persona === 'older' ? 'Meets in the daytime.' : 'A good first group near you.') : '',
-        body: 'A few people who know your name and walk with you, every week.',
+        body: 'A few people who know your name and walk with you, every week.', care: g && g.childcare ? { kids: 'Childcare provided', food: 'Dinner together once a month' } : null,
         done: myGroups().length > 0, signed: (S.joinedGroups || []).length > 0, cta: g ? ['See this group', null, null, `/connect/group/${g.id}`] : ['Find a group', null, null, '/connect/groups'], go: '/connect/groups' },
       { id: 'rooted', fact: 'rooted', title: 'Join Rooted', when: ro.when, img: 'media/series.jpg', after: 'sp',
         why: 'You\u2019ve been to Starting Point. Rooted is the natural next step.', body: '10 weeks with a small group building habits of prayer, Scripture, generosity and serving.',
@@ -621,8 +621,11 @@
         why: m.kids ? `You\u2019re here most Sundays with ${KIDS.map(k => k.first).join(' and ')}. LCKids and Hospitality could use you.` : S.persona === 'youngadult' ? 'You\u2019re in a LifeGroup. Serving is the next step most people take.' : S.persona === 'guest' ? 'Serving is the quickest way to make friends here. Many teams need no experience.' : 'Pick a team and its leader will reach out.',
         body: 'Pick what you\u2019d enjoy. The team leader will reach out, and you can try a Sunday before committing.',
         done: m.serving, signed: !!serveAsked, teams: teamFit(m), go: '/connect/serve' },
-    ].filter(Boolean).filter(s => !s.after || me()[s.after]).sort((a, b) => !!a.optional - !!b.optional);
+    ].filter(Boolean).filter(s => !s.after || me()[s.after]).sort((a, b) => (!!a.optional - !!b.optional) || (m.kids ? (!!b.care - !!a.care) || ((b.id === 'moms') - (a.id === 'moms')) : 0));
   }
+  const careStrip = c => `<div class="n-care">${icon('kids')}<span>${esc(c.kids)}</span>${c.food ? `<span class="n-care-food">${esc(c.food)}</span>` : ''}</div>`;
+  window.careLine = c => c ? [c.kids, c.food].filter(Boolean).join(' · ') : '';
+  window.NEXT_ME = me;
   window.NEXT_STEPS = () => steps().filter(s => !s.done);
 
   route('/connect/nextsteps', () => {
@@ -637,15 +640,16 @@
         ${spots.length ? `<div class="kicker n-spots-k">Open spots that fit</div><div class="list">${spots.map(([id, n]) => row({ icon: 'hand', title: n.role, sub: `${n.team} · ${fmtDay(n.date)} · ${n.time}`, act: (serveState()[id] ? '' : 'connect.help'), arg: id, right: serveState()[id] ? '<span class="tag">Pending</span>' : `<span class="tag tag-on">I can help</span>` })).join('')}</div>` : ''}${more('All open spots', { go: '/connect/serve' })}`;
     };
     const card = (s, i) => `<article class="card n-card ${i === 0 && !s.optional ? 'n-first' : ''}">${s.img ? `<img class="n-img" src="${attr(s.img)}" alt="" loading="lazy" onerror="this.remove()">` : ''}
-      <div class="n-body">${i === 0 && !s.optional ? '<span class="tag tag-on">Start here</span>' : s.optional ? '<span class="tag">For parents</span>' : ''}<h2 class="h3 n-t">${esc(s.title)}</h2>
+      <div class="n-body">${i === 0 && !s.optional ? '<span class="tag tag-on">Start here</span>' : s.optional ? '<span class="tag">For parents</span>' : ''}<h2 class="h3 n-t">${esc(s.title)}</h2>${m.kids && s.care ? careStrip(s.care) : ''}
       ${s.when ? `<div class="n-when">${icon('clock')} ${esc(s.when)}</div>` : ''}<p class="n-why">${esc(s.why)}</p><p class="small muted">${esc(s.body)}</p>
       ${s.teams ? serveBit(s) : `<div class="n-acts">${ctaFor(s)}${s.go ? more('Details', { go: s.go }) : ''}</div>`}
       ${s.fact ? `<button class="n-did" data-act="next.did" data-arg="${s.fact}">I\u2019ve already done this</button>` : ''}</div></article>`;
     const name = persona().first === 'friend' ? 'Your' : persona().first + '\u2019s';
+    const withCare = main.filter(s => s.care).length;
     return {
       title: 'Next steps', tab: 'connect',
       html: `<div class="sec"><div class="kicker">${esc(name)} next steps</div><h1 class="h1">${main.length ? (main.length === 1 ? 'One step for you' : `${main.length} steps picked for you`) : 'You\u2019ve taken every step'}</h1>
-          <p class="small muted">Based on what you\u2019ve told us${done.length ? ` and the ${done.length} step${done.length > 1 ? 's' : ''} you\u2019ve already taken` : ''}. Change it any time under \u201cAbout you\u201d.</p></div>
+          ${m.kids && withCare ? `<div class="n-carenote">${icon('kids')}<span><b>${withCare} of these take care of the kids for you.</b> Free childcare from background-checked volunteers, and food, so you can just come.</span></div>` : ''}<p class="small muted">Based on what you\u2019ve told us${done.length ? ` and the ${done.length} step${done.length > 1 ? 's' : ''} you\u2019ve already taken` : ''}. Change it any time under \u201cAbout you\u201d.</p></div>
         <div class="sec n-list">${todo.map(card).join('') || `<div class="card">${icon('check')} Nice. Ask a pastor what\u2019s next, or help someone else take their first step.</div>`}</div>
         ${done.length ? section('Done', `<div class="list">${done.map(s => row({ icon: 'check', title: s.title, sub: 'Done', right: s.fact ? `<button class="more" data-act="next.undo" data-arg="${s.fact}">Undo</button>` : '' })).join('')}</div>`) : ''}
         ${section('About you', `<p class="small muted">We use these to pick your steps. Only you and church staff can see them.</p><div class="list">${FACTS.map(([k, l]) => `<div class="li"><span class="li-tx"><span class="li-t">${esc(l)}</span></span>${toggle(!!m[k], 'next.fact', k, l)}</div>`).join('')}</div>`)}`,

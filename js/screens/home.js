@@ -296,7 +296,7 @@
       const ic = { sp: 'star', baptism: 'sparkle', wbs: 'book', moms: 'users', group: 'users', rooted: 'book', serve: 'hand' };
       return card({ kicker: 'Your next steps', ic: 'sparkle', title: 'Picked for you',
         body: steps[0].why,
-        inner: `<div class="list h-list">${steps.map(x => row({ icon: ic[x.id] || 'star', title: x.title, sub: x.signed ? 'You\u2019re signed up' : (x.when || x.why), go: '/connect/nextsteps' })).join('')}</div>${more('See all your next steps', { go: '/connect/nextsteps' })}` });
+        inner: `<div class="list h-list">${steps.map(x => row({ icon: ic[x.id] || 'star', title: x.title, sub: x.signed ? 'You\u2019re signed up' : x.care && NEXT_ME().kids ? careLine(x.care) : (x.when || x.why), go: '/connect/nextsteps' })).join('')}</div>${more('See all your next steps', { go: '/connect/nextsteps' })}` });
     },
     prayer() {
       return card({ kicker: 'Prayer', ic: 'pray', title: 'How can we pray for you?',
