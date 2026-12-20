@@ -116,6 +116,7 @@
         ${section('Request a song', `<p class="small muted">For a Sunday in the new year. The worship team reads every request and plans sets two weeks out.</p>
           <label class="c-search w-search">${icon('search')}<input class="input" type="search" placeholder="Search songs or artists" aria-label="Search songs or artists" data-input="worship.search" value="${attr(query)}"></label>
           <div id="w-cat">${catalog(query)}</div>`)}
+        ${section('Playlists', playlistShelf(), { right: more('All', { go: '/playlists' }) })}
         ${window.staffRow ? section('Your worship team', `<div class="list">${['nate-teel', 'ashton-whitley'].map(id => staffRow(staffById(id))).join('')}</div>`) : ''}
         ${myRequestsSection()}
         ${communitySection()}
@@ -201,5 +202,52 @@
   act('worship.plan', id => {
     set({ songPlanned: Object.assign({}, planned(), { [id]: SONG_SUNDAYS[1] }) });
     toast(`Planned for ${SONG_SUNDAYS[1]}. They\u2019ll get a notification.`);
+  });
+
+  /* ---------- Playlists: worship for adults, and songs to follow up Sunday school with kids ---------- */
+  // Song titles and artists are real; which songs LifeChurch sings, and the playlists, are sample content.
+  const KID_EXTRA = [
+    { title: 'Jesus Loves Me', by: 'Traditional' }, { title: 'This Little Light of Mine', by: 'Traditional' },
+    { title: 'My God Is So Big', by: 'Traditional' }, { title: 'He\u2019s Got the Whole World in His Hands', by: 'Traditional' },
+  ];
+  // One "try this" per Sunday class song, so the songs carry the lesson home.
+  const KID_PROMPTS = {
+    'Go Tell It on the Mountain': 'Shout the name of someone you could tell the good news to at every chorus.',
+    'Joy to the World': 'Before you sing, everyone names one thing that gave them joy today.',
+    'Away in a Manger': 'A quiet one for bedtime. Ask: where did baby Jesus sleep, and why?',
+    'Angels We Have Heard on High': 'Who can hold the long \u201cGloria\u201d the longest? Then ask: what did the angels tell the shepherds?',
+  };
+  const PLAYLISTS = [
+    { id: 'sundays', name: 'Sundays at LifeChurch', who: 'adults', art: 'media/hero-worship.jpg', blurb: 'The songs we\u2019ve been singing together this season.', ids: ['kingofkings', 'goodness', 'holyforever', 'graves', 'firm', 'house', 'gratitude', 'beautiful', 'livinghope', 'samegod', 'promises', 'buildmylife'] },
+    { id: 'christmas', name: 'Christmas at LifeChurch', who: 'adults', art: 'media/series.jpg', blurb: 'Carols and Christmas songs from our services.', ids: ['emmanuel', 'ocome', 'hark', 'angels', 'joy', 'gotell', 'oholy', 'lightworld', 'silent'] },
+    { id: 'quiet', name: 'For quiet mornings', who: 'adults', art: 'media/ann-women.jpg', blurb: 'Slower songs for prayer and the start of the day.', ids: ['reasons', 'itiswell', 'waymaker', 'whoyousay', 'chains', 'goodness', 'buildmylife'] },
+    { id: 'lckids', name: 'LCKids: sing it at home', who: 'kids', art: 'media/kids-video.jpg', blurb: 'This Sunday\u2019s class songs, with a little something to try with each one, plus LCKids favorites.' },
+  ];
+  const kidSongs = () => KIDS_LESSON.songs.map(t => ({ title: t, by: 'LCKids · Sunday\u2019s class', prompt: KID_PROMPTS[t] })).concat(KID_EXTRA.map(x => Object.assign({ by: x.by }, x, { by: 'LCKids favorite' })));
+  const playlistSongs = pl => pl.who === 'kids' ? kidSongs() : pl.ids.map(song);
+  const playlistsFor = () => PLAYLISTS.filter(p => p.who === 'adults' || persona().kids || S.persona === 'staff');
+  window.PLAYLISTS = { all: () => PLAYLISTS, forMe: playlistsFor, songs: id => playlistSongs(PLAYLISTS.find(p => p.id === id)), get: id => PLAYLISTS.find(p => p.id === id) };
+  const plCard = p => `<button class="w-pl" data-go="/playlists/${p.id}"><span class="w-pl-art"><img src="${attr(p.art)}" alt="" loading="lazy" onerror="this.remove()">${p.who === 'kids' ? '<span class="w-pl-kid">For kids</span>' : ''}</span><b>${esc(p.name)}</b><span>${playlistSongs(p).length} songs</span></button>`;
+  window.playlistShelf = () => `<div class="hscroll w-pls">${playlistsFor().map(plCard).join('')}</div>`;
+  const musicBtns = name => `<div class="w-music">${['Spotify', 'Apple Music', 'YouTube Music'].map(m => `<button class="btn ghost sm" data-act="ext" data-arg="${attr(name + ' in ' + m)}">${icon('music')}<span>${m}</span></button>`).join('')}</div>`;
+
+  route('/playlists', () => ({
+    title: 'Playlists', tab: 'watch',
+    html: `<div class="sec"><div class="kicker">Worship at home</div><h1 class="h1">Playlists</h1><p class="small muted">Play them in your music app, in the car or around the house. The church links to the songs; your app plays them.</p></div>
+      ${section('For you', `<div class="w-plgrid">${PLAYLISTS.filter(p => p.who === 'adults').map(plCard).join('')}</div>`)}
+      ${playlistsFor().some(p => p.who === 'kids') ? section('For the kids', `<p class="small muted">Sunday school follow-up: sing this week\u2019s class songs at home and the lesson sticks.</p><div class="w-plgrid">${PLAYLISTS.filter(p => p.who === 'kids').map(plCard).join('')}</div>`) : ''}
+      <div class="sec">${more('Request a song for Sunday', { go: '/worship' })}</div>`,
+  }));
+  route('/playlists/:id', ({ id }) => {
+    const p = PLAYLISTS.find(x => x.id === id);
+    if (!p) return { title: 'Playlist', html: '<div class="empty">Playlist not found.</div>' };
+    const list = playlistSongs(p), kid = p.who === 'kids';
+    return {
+      title: p.name, tab: 'watch',
+      html: `<div class="w-plhero"><img src="${attr(p.art)}" alt="" onerror="this.remove()"><div class="w-plhero-ov"><div class="kicker">${kid ? 'LCKids · Sunday school follow-up' : 'LifeChurch worship'}</div><h1 class="h1">${esc(p.name)}</h1><p>${esc(p.blurb)}</p></div></div>
+        <div class="sec">${musicBtns(p.name)}${kid ? `<p class="small muted">This week\u2019s story: <b>${esc(KIDS_LESSON.story)}</b> (${esc(KIDS_LESSON.ref)}).</p>` : ''}</div>
+        <section class="sec"><ol class="w-set">${list.map((x, i) => `<li><span class="w-n">${i + 1}</span><span class="w-set-t"><b>${esc(x.title)}</b><span>${esc(x.by)}</span>${x.prompt ? `<span class="w-try">${icon('sparkle')} ${esc(x.prompt)}</span>` : ''}</span></li>`).join('')}</ol></section>
+        <div class="sec">${kid ? more('Open Sunday\u2019s kids recap', { go: '/kids/recap' }) : more('All playlists', { go: '/playlists' })} ${more('Play in the car', { go: '/car' })}</div>`,
+    };
   });
 })();

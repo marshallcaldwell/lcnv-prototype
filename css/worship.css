@@ -60,3 +60,22 @@
 .w-hc-set { margin: 6px 0 2px; padding-left: 20px; font-size: .9em; }
 .w-hc-set li { margin: 2px 0; }
 .w-hc-set b { color: var(--link); font-size: .8em; margin-left: 6px; }
+/* Playlists */
+.w-pls { gap: 12px; }
+.w-pl { flex: none; width: 148px; display: flex; flex-direction: column; text-align: left; color: var(--text); background: none; border: 0; padding: 0; cursor: pointer; }
+.w-pl-art { position: relative; aspect-ratio: 1; border-radius: 8px; overflow: hidden; background: #111; margin-bottom: 8px; }
+.w-pl-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.w-pl-kid { position: absolute; left: 6px; top: 6px; background: var(--lime); color: #111; font-size: .7em; font-weight: 800; padding: 2px 6px; border-radius: 3px; text-transform: uppercase; }
+.w-pl b { font-size: .9em; line-height: 1.2; }
+.w-pl > span:last-child { font-size: .78em; color: var(--muted); }
+.w-plgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.w-plgrid .w-pl { width: auto; }
+.w-plhero { position: relative; aspect-ratio: 16/10; overflow: hidden; background: #111; color: #fff; }
+.w-plhero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.w-plhero-ov { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 16px; background: linear-gradient(180deg, rgba(0,0,0,0) 30%, rgba(0,0,0,.9)); }
+.w-plhero .kicker { color: var(--lime); }
+.w-plhero p { margin: 4px 0 0; font-size: .9em; opacity: .9; }
+.w-music { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.w-try { display: block; margin-top: 4px; font-size: .82em; color: var(--text); background: color-mix(in srgb, var(--lime) 14%, transparent); padding: 6px 8px; border-radius: 6px; }
+.w-try .ic { width: 14px; height: 14px; color: var(--lime); vertical-align: -2px; }
+.k-plinks { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; }

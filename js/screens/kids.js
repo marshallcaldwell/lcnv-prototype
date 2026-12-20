@@ -305,7 +305,8 @@
       ${section('Class playlist', `<div class="card">
         <ol class="k-songs">${KIDS_LESSON.songs.map(s => `<li>${icon('music', 'k-inl')}${esc(s)}</li>`).join('')}</ol>
         ${musicButtons('Class playlist')}
-        <p class="tiny muted k-mt0">Songs open in your streaming app. The church links to them and doesn\u2019t host audio.</p></div>`)}
+        <p class="tiny muted k-mt0">Songs open in your streaming app. The church links to them and doesn\u2019t host audio.</p>
+        <div class="k-plinks">${more('Sing it at home: ideas for each song', { go: '/playlists/lckids' })} ${more('Questions and songs in the car', { go: '/car' })}</div></div>`)}
       ${section('Coming next Sunday', `<div class="card accent"><div class="kicker">Next week\u2019s story · ${esc(WEEK_EXTRA.nextSunday)}</div><p class="k-m0">${esc(KIDS_LESSON.nextWeek)}</p><p class="tiny muted k-m0">Read it together the day after Christmas so they arrive knowing what\u2019s coming. Services at 9:00 and 10:45 AM.</p></div>`)}
       <div class="sec">${btn('Start the verse challenge', { go: '/kids/challenge', cls: 'block', icon: 'star' })}</div>
       ${section('', `<div class="card flat small"><b>Questions?</b> ${c.kidsLeads.map(l => `${esc(l.name)}, ${esc(l.role)}`).join(' · ')}, ${esc(c.full)}</div>`)}` };

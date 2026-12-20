@@ -28,6 +28,8 @@
         out.push({ id: 'q-' + k.id, kind: 'read', kid: k, title: `Questions for ${k.first}`, sub: `${KIDS_LESSON.story} · ${L.questions.length} questions`, art: 'media/kids-video.jpg',
           lines: [`Hi ${k.first}! Here are some questions about Sunday\u2019s story, ${KIDS_LESSON.story}.`, ...L.questions, `Great job! Let\u2019s say the verse together: ${L.verse.replace(/[\u201c\u201d]/g, '')}`] });
       });
+      if (kidsWereIn()) out.push({ id: 'pl-kids', kind: 'list', to: 'pl:lckids', title: `Sing along with ${KIDS.map(k => k.first).join(' and ')}`, sub: 'Sunday\u2019s class songs · LCKids', art: 'media/kids-video.jpg' });
+      if (window.PLAYLISTS) out.push({ id: 'pl-worship', kind: 'list', to: S.when === 'christmaseve' || S.when === 'midweek' ? 'pl:christmas' : 'pl:sundays', title: 'Worship for the drive', sub: S.when === 'christmaseve' || S.when === 'midweek' ? 'Christmas at LifeChurch' : 'Sundays at LifeChurch', art: 'media/hero-worship.jpg' });
       if (S.when === 'surge' && persona().kids) out.push({ id: 'surge', kind: 'read', title: 'Tonight at Surge', sub: 'Recap and a question for the drive home', art: 'media/surge.jpg', lines: [`Tonight\u2019s story was ${SURGE.days[1].story}.`, SURGE.days[1].bigIdea, SURGE.days[1].question || 'What was your favorite part tonight?'] });
       if (isServiceDay()) out.push({ id: 'live', kind: 'live', title: isChristmasEve() ? 'Christmas Eve service, live audio' : 'Join live (audio)', sub: `${campus().name} · ${isChristmasEve() ? '3:00 and 4:30 PM' : '9:00 and 10:45 AM'}`, art: 'media/series.jpg' });
       if (w) out.push({ id: 'set', kind: 'list', title: isChristmasEve() ? 'Tonight\u2019s carols' : 'This week\u2019s songs', sub: 'Plays in your music app', art: 'media/hero-worship.jpg', to: 'songs' });
@@ -44,10 +46,11 @@
     if (t === 'playlists') {
       const out = [{ id: 'pl-set', kind: 'list', to: 'songs', title: 'This week\u2019s songs', sub: 'Sunday\u2019s set at LifeChurch', art: 'media/hero-worship.jpg' }];
       if (window.WORSHIP && WORSHIP.voteState() !== 'off') out.push({ id: 'pl-eve', kind: 'list', to: 'eve', title: 'Christmas Eve carols', sub: 'Picked by the church', art: 'media/series.jpg' });
-      if (persona().kids) out.push({ id: 'pl-kids', kind: 'list', to: 'kidsongs', title: 'Kids\u2019 songs from Sunday', sub: 'LCKids · sing along in the car', art: 'media/kids-video.jpg' });
+      if (window.PLAYLISTS) PLAYLISTS.forMe().forEach(p => out.push({ id: 'pl-' + p.id, kind: 'list', to: 'pl:' + p.id, title: p.name, sub: p.who === 'kids' ? 'LCKids · sing along in the car' : `${PLAYLISTS.songs(p.id).length} songs`, art: p.art }));
       return out;
     }
     if (t === 'eve') return WORSHIP.eveSet().map(id => WORSHIP.song(id)).map(s => ({ id: 's-' + s.id, kind: 'song', title: s.title, sub: s.by, art: 'media/series.jpg' }));
+    if (t.startsWith('pl:')) { const p = PLAYLISTS.get(t.slice(3)); return PLAYLISTS.songs(p.id).map((x, i) => ({ id: t + i, kind: 'song', title: x.title, sub: x.by, art: p.art })); }
     if (t === 'kidsongs') return KIDS_LESSON.songs.map((t, i) => ({ id: 'k' + i, kind: 'song', title: t, sub: 'LCKids', art: 'media/kids-video.jpg' }));
     return [];
   }
@@ -67,7 +70,7 @@
   function draw() {
     const el = document.getElementById('car'); if (!el) return;
     const list = sub ? items(sub) : tab === 'sunday' ? sundayItems() : items(tab);
-    const head = sub ? { songs: 'This week\u2019s songs', eve: 'Christmas Eve carols', kidsongs: 'Kids\u2019 songs' }[sub] : TABS.find(x => x[0] === tab)[1];
+    const head = sub ? (sub.startsWith('pl:') ? PLAYLISTS.get(sub.slice(3)).name : { songs: 'This week\u2019s songs', eve: 'Christmas Eve carols', kidsongs: 'Kids\u2019 songs' }[sub]) : TABS.find(x => x[0] === tab)[1];
     el.querySelector('.car-main').innerHTML = np ? nowPlaying() : `
       <div class="car-tabs" role="tablist">${TABS.map(([k, l]) => `<button role="tab" aria-selected="${tab === k && !sub}" class="${tab === k ? 'on' : ''}" data-car="tab" data-v="${k}">${esc(l)}</button>`).join('')}</div>
       <div class="car-lh">${sub ? `<button class="car-back" data-car="back" aria-label="Back">\u2039</button>` : ''}<span>${esc(head)}</span>${tab === 'drive' && !sub ? `<em>Picked for ${esc(persona().first === 'friend' ? 'you' : persona().first)}</em>` : ''}</div>
