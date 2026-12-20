@@ -182,3 +182,19 @@
 .c-grp-body { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0; }
 .c-ghero { aspect-ratio: 16/9; overflow: hidden; background: var(--surface2); }
 .c-xmas .art-christmas { background-image: linear-gradient(90deg, rgba(0,0,0,.1), rgba(0,0,0,.7)), url(../media/ev-x2.jpg); }
+/* Personalized next steps */
+.n-list { display: flex; flex-direction: column; gap: 14px; }
+.n-card { padding: 0; overflow: hidden; }
+.n-img { width: 100%; aspect-ratio: 21/9; object-fit: cover; display: block; }
+.n-body { padding: 14px 16px 16px; }
+.n-first { border: 1px solid var(--lime); }
+.n-t { margin: 6px 0 4px; }
+.n-when { font-size: .82em; color: var(--lime); display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+.n-when .ic { width: 14px; height: 14px; }
+.n-why { font-weight: 600; margin: 0 0 4px; }
+.n-acts { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 12px; }
+.n-did { background: none; border: 0; padding: 0; margin-top: 12px; font: inherit; font-size: .8em; color: var(--muted); text-decoration: underline; cursor: pointer; }
+.n-teams { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; }
+.n-teams .chip { display: flex; flex-direction: column; align-items: flex-start; text-align: left; height: auto; padding: 8px 10px; border-radius: 8px; white-space: normal; }
+.n-teams .chip span { font-size: .75em; opacity: .8; font-weight: 400; line-height: 1.25; }
+.n-spots-k { margin: 4px 0 2px; }

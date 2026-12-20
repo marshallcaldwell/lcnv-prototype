@@ -290,16 +290,13 @@
         <div class="hscroll">${list.map(a => `<button class="h-mini" data-go="/announcements"><div class="art art-${a.art}"></div>${annImg(a)}<span>${esc(a.title)}</span></button>`).join('')}</div></section>`;
     },
     connect() {
-      const sp = ev('e8'), bap = ev('e2'), fam = ev('e5');
-      const steps = {
-        guest: [['Starting Point', `Meet our pastors over lunch · ${sp.when}`, 'star', '/connect/event/e8'], ['Baptism', `Baptisms Sunday · ${bap.when.replace(/ ·.*/, '')}`, 'sparkle', '/connect/nextsteps']],
-        youngadult: [['Join a Team', 'You\u2019re in a group. Serving is a great next step.', 'hand', '/connect/serve'], ['Baptism', `Baptisms Sunday · ${bap.when.replace(/ ·.*/, '')}`, 'sparkle', '/connect/nextsteps']],
-        parent: [['LCGroups', 'Groups with childcare noted', 'users', '/connect/groups'], ['Baptism', `${fam.name} · ${fam.when}`, 'sparkle', '/connect/nextsteps']],
-        older: [['LCGroups', 'Daytime groups and care ministries', 'users', '/connect/groups'], ['Join a Team', 'Greeters and prayer team', 'hand', '/connect/serve']],
-        staff: [['Join a Team', 'Open serving needs', 'hand', '/connect/serve'], ['LCGroups', 'Find a group', 'users', '/connect/groups']],
-      }[S.persona];
-      return card({ kicker: 'Get connected', ic: 'users', title: 'Your next step in the new year',
-        inner: `<div class="list h-list">${steps.map(([t, s, ic, go]) => row({ icon: ic, title: t, sub: s, go })).join('')}</div>${more('All next steps', { go: '/connect/nextsteps' })}` });
+      // Personalized: the first two steps this person hasn't taken (connect.js decides which apply).
+      const steps = (window.NEXT_STEPS ? NEXT_STEPS() : []).filter(x => !x.optional).slice(0, 2);
+      if (!steps.length) return '';
+      const ic = { sp: 'star', baptism: 'sparkle', wbs: 'book', moms: 'users', group: 'users', rooted: 'book', serve: 'hand' };
+      return card({ kicker: 'Your next steps', ic: 'sparkle', title: 'Picked for you',
+        body: steps[0].why,
+        inner: `<div class="list h-list">${steps.map(x => row({ icon: ic[x.id] || 'star', title: x.title, sub: x.signed ? 'You\u2019re signed up' : (x.when || x.why), go: '/connect/nextsteps' })).join('')}</div>${more('See all your next steps', { go: '/connect/nextsteps' })}` });
     },
     prayer() {
       return card({ kicker: 'Prayer', ic: 'pray', title: 'How can we pray for you?',
@@ -481,7 +478,7 @@
     if (w === 'monday') add('kidsq', 'christmas', 'notesRecap', 'guide', 'streak', 'replay');
     if (w === 'midweek') add('kidsq', 'serve', 'mygroup', 'wbs', 'notesRecap');
     if (w === 'surge') add('notesRecap', 'events', 'replay');
-    add('events');
+    add('events', 'connect');
     return out;
   }
 
