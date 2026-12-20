@@ -326,7 +326,7 @@ function renderDemo() {
       <div class="demo-l demo-l2">Staff testers</div>
       <ol class="demo-tasks">${STAFF_TEST.map(([k, l], i) => `<li class="${done(k) ? 'ok' : ''}"><span class="dt-n">${done(k) ? '✓' : String.fromCharCode(97 + i)}</span><span class="dt-l">${esc(l)}</span></li>`).join('')}</ol>
     </div>
-    <div class="demo-foot"><button data-demo="reset" class="demo-reset">Reset demo</button><span class="demo-note">Christmas week 2026. Every person, number and sermon note is invented, and so are Christmas Eve times. Campus details, events, the Christmas series and past messages come from lifechurchnv.com and YouTube.</span></div>`;
+    <div class="demo-foot"><button data-go="/car" class="demo-reset">Plug into a car</button><button data-demo="reset" class="demo-reset">Reset demo</button><span class="demo-note">Christmas week 2026. Every person, number and sermon note is invented, and so are Christmas Eve times. Campus details, events, the Christmas series and past messages come from lifechurchnv.com and YouTube.</span></div>`;
 }
 function demoAction(key, val) {
   if (key === 'reset') return resetDemo();
